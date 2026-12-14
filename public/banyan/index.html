@@ -72,6 +72,18 @@ footer a{color:inherit}
 .nd:focus{outline:none}
 .nd.sel circle{stroke:var(--hl);stroke-width:4}
 .dim{opacity:.16}
+.plink{color:var(--hl);text-decoration:none;border-bottom:1px dotted var(--hl)}
+a.row{text-decoration:none;color:inherit}a.row b{color:var(--hl)}
+.cta.ghost{background:transparent;color:var(--hl);border:1px solid var(--hl)}
+.hub{max-width:1500px;margin:0 auto;padding:0 28px 26px}
+.hub h2{font-size:20px;margin:6px 0 10px}
+.hub .g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hub a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.hub a:hover{border-color:var(--hl)}
+.hub b{display:block;font-size:18px}.hub small{display:block;color:var(--mute);font:13.5px/1.4 system-ui,sans-serif;margin-top:4px}
+.hub .go{color:var(--hl);font:600 13px system-ui,sans-serif;margin-top:8px;display:block}
+@media (max-width:1000px){.hub{padding:0 14px 22px}.hub .g{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.hub .g{grid-template-columns:1fr}}
 .away{opacity:.2}.stratum.away{opacity:.4}
 svg.busy [data-id]:not(.hv){opacity:.25}
 .stp{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--c,var(--bark));padding:1px 0 5px 12px;margin:0 0 9px}
@@ -133,6 +145,7 @@ details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summ
   <div class="stage"><svg id="tree" viewBox="0 0 1600 960" role="group" aria-label="Banyan tree of 44 schools rooted in the Vedic corpus"></svg></div>
   <aside id="panel" aria-live="polite"></aside>
 </main>
+<section class="hub" id="hub"></section>
 <footer>
   <p><b>How to read it.</b> Time runs upward from the root. Tap a school and its path lights up, from the hymns through each school it grew out of. A blue thread is a direct shadow, where the school's own text reaches the Veda without going through its parent: solid where the idea is plainly stated in the Vedic text, dashed where half of it or its form is there, dotted where it is only an analogy. Branch colour is the kind of tie, not the family. A dashed branch is dissent: the school rejects the Veda's authority while arguing in its vocabulary. A thin root dropping to the ground means the branch also stands on soil of its own. Leafless twigs are schools whose texts are lost.</p>
   <p><b>What this does and does not show.</b> The grades use the relation types of the <i>vedic_concept_genealogy</i> research protocol (explicit citation, semantic precursor, shared problem, documented critique, debated influence). Only the karma passages are checked into that project's database so far; every other locator here is a standard citation still to be verified there. A shadow shows that the idea was present in the Vedic corpus. Where the Upaniṣad cited is usually dated after the Buddha, the shadow is flagged <i>late</i> and priority is open.</p>
@@ -155,6 +168,9 @@ const stratumPt={sam:750,bra:655,ara:575,upa:490};
 let state={tie:null,concept:null,sel:null,all:false};
 const TRK=["sam","bra","ara","upa"];
 const shadowsOf=s=>{const out=[];for(let p=s;p;p=byId[p.parent])(SH[p.id]||[]).forEach(r=>out.push({d:r[0],st:r[1],loc:r[2],sa:r[3],gloss:r[4],k:r[5],late:r[6],own:p===s,from:p}));return out};
+const slug=l=>l.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase();
+const PSET=new Set();Object.values(SH).flat().forEach(r=>{if(r[1])PSET.add(slug(r[2]))});
+const ploc=l=>PSET.has(slug(l))?`<a class="plink" href="proof/#/passage/${slug(l)}" title="Open this passage: every school that reaches it">${h(l)} →</a>`:h(l);
 const best=s=>Math.max(0,...shadowsOf(s).map(x=>x.k));
 
 function draw(){
@@ -283,6 +299,11 @@ const tieBadge=k=>`<span class="tie"><i style="background:${TIES[k].color}"></i>
 function showIntro(){
   panel.innerHTML=`<h2>Follow the path</h2><p>Click any school. Its path lights up from the root, and this panel lists each step: what was kept, what was changed, what was added. Click a band of the trunk to read that layer. Or pick an idea above and follow it up the branches.</p>
   <p class="note">Not every school touches the Veda directly. A school far out on a limb reaches the root through the schools beneath it.</p>
+  <h3>Go deeper</h3>
+  <a class="row" href="proof/#/schools"><b>Schools →</b><small>All ${schools.length}, each with its path from the root and its texts.</small></a>
+  <a class="row" href="proof/#/passages"><b>Vedic passages →</b><small>${PSET.size} passages, each with the schools that reach it.</small></a>
+  <a class="row" href="proof/#/ideas"><b>Ideas →</b><small>${CONCEPTS.length} ideas followed from the trunk to the branches.</small></a>
+  <a class="row" href="proof/#/method"><b>Method →</b><small>How the proof is built and what is not yet checked.</small></a>
   <h3>Direct shadows</h3>
   <p><span class="badge s3" style="margin:0 6px 0 0">clear</span><span class="note">The idea is stated in the Vedic text.</span></p>
   <p><span class="badge s2" style="margin:0 6px 0 0">partial</span><span class="note">Half the idea, or its form, is there.</span></p>
@@ -293,7 +314,7 @@ function showIntro(){
 }
 function showTie(k){
   const list=schools.filter(s=>s.tie===k);
-  panel.innerHTML=`<h2>${TIES[k].name}</h2>${tieBadge(k)}<p style="margin-top:10px">${TIES[k].blurb}</p><h3>${list.length} school${list.length>1?"s":""}</h3>`+
+  panel.innerHTML=`<h2>${TIES[k].name}</h2>${tieBadge(k)}<p style="margin-top:10px">${TIES[k].blurb}</p><a class="cta ghost" href="proof/#/schools">All schools as pages →</a><h3>${list.length} school${list.length>1?"s":""}</h3>`+
     list.map(s=>`<button class="row" data-go="${s.id}"><b>${h(s.full||s.name)}</b><small>${h(s.anchor)}</small></button>`).join("");
   wire();
 }
@@ -302,7 +323,7 @@ function showStratum(st){
   const out=schools.filter(s=>s.parent===st.id);
   panel.innerHTML=`<h2>${st.name}</h2><div class="era">${st.era} · layer of the trunk</div><p style="margin-top:10px">${h(st.text)}</p>${TRUNK[st.id][0]?`<div class="stp cur"><dl><dt>Kept</dt><dd>${h(TRUNK[st.id][0])}</dd><dt>Changed</dt><dd>${h(TRUNK[st.id][1])}</dd><dt>Added</dt><dd>${h(TRUNK[st.id][2])}</dd></dl></div>`:""}`+
     (()=>{const rows=[];schools.forEach(s=>(SH[s.id]||[]).forEach(r=>{if(r[1]===st.id)rows.push([s,r])}));
-      return rows.length?`<h3>${rows.length} direct shadows on this layer</h3>`+rows.map(([s,r])=>`<button class="row" data-go="${s.id}"><b>${h(r[2])} → ${h(s.name)}</b><small>${h(r[0])}${r[3]?` · <i>${h(r[3])}</i>`:""}</small></button>`).join(""):""})()+
+      return rows.length?`<h3>${rows.length} direct shadows on this layer</h3>`+`<a class="cta ghost" href="proof/#/passages">These passages, with both texts →</a>`+rows.map(([s,r])=>`<div class="row"><b>${ploc(r[2])}</b><small>${h(r[0])}${r[3]?` · <i>${h(r[3])}</i>`:""}</small><button class="clink" data-go="${s.id}" style="margin-top:3px">${h(s.name)}</button></div>`).join(""):""})()+
     (out.length?`<h3>Limbs that leave the trunk here</h3>`+out.map(s=>`<button class="row" data-go="${s.id}"><b>${h(s.full||s.name)}</b><small>${TIES[s.tie].name}</small></button>`).join(""):"");
   wire();
 }
@@ -318,13 +339,15 @@ function select(id){
   <div class="stp cur" style="--c:${TIES[s.tie].color}"><b>${h(s.name)}</b><dl>${STEP[s.id]?`<dt>Kept</dt><dd>${h(STEP[s.id][0])}</dd><dt>Changed</dt><dd>${h(STEP[s.id][1])}</dd>`:""}<dt>Added</dt><dd>${h(s.adds)}</dd></dl></div>
   <a class="cta" href="proof/#/school/${s.id}">Open the full path and the texts →</a>
   ${(()=>{const all=shadowsOf(s),mine=all.filter(x=>x.own),inh=all.filter(x=>!x.own&&x.st);
-    const card=x=>`<div class="shd s${x.k}"><b>${h(x.d)}</b>${x.loc?`<span class="loc" style="font:600 13px system-ui,sans-serif">${h(x.loc)}</span>`:""}<span class="badge s${x.k}">${STRENGTH[x.k]}</span>${x.late?`<span class="badge late">late</span>`:""}${x.sa?`<span class="sa">${h(x.sa)}</span>`:""}<span class="note">${h(x.gloss)}</span></div>`;
+    const card=x=>`<div class="shd s${x.k}"><b>${h(x.d)}</b>${x.loc?`<span class="loc" style="font:600 13px system-ui,sans-serif">${x.st?ploc(x.loc):h(x.loc)}</span>`:""}<span class="badge s${x.k}">${STRENGTH[x.k]}</span>${x.late?`<span class="badge late">late</span>`:""}${x.sa?`<span class="sa">${h(x.sa)}</span>`:""}<span class="note">${h(x.gloss)}</span></div>`;
     return `<h3>Its own direct shadows</h3>${mine.map(card).join("")||`<p class="note">None. It reaches the root through ${h(path.length>1?path[path.length-2].name:(st?st.name:"its own soil"))}.</p>`}`+
       (inh.length?`<h3>Carried up from below</h3>`+inh.map(x=>`<button class="row" data-go="${x.from.id}"><b>${h(x.d)}</b><small>${h(x.loc)} · via ${h(x.from.name)}</small></button>`).join(""):"")})()}
   <h3>Where it names the Veda</h3><p>${h(s.anchor)}</p>
   <h3>Against the tie</h3><p class="caveat">${h(s.caveat)}</p>
+  ${(kids[s.id]||[]).length?`<h3>What grows from here</h3>`+kids[s.id].map(k=>`<button class="row" data-go="${k.id}"><b>${h(k.name)}</b><small>${h((STEP[k.id]||["",""])[1])}</small></button>`).join(""):""}
   ${s.thin?`<p class="note">Evidence grade: thin. Kept on the tree for completeness.</p>`:""}
-  ${words.length?`<h3>Words it carries</h3>`+words.map(([c,w])=>`<button class="row ${w.kind==="no"?"no":""}" data-c="${c.id}"><b>${w.kind==="no"?"✕ ":""}${c.name}</b><small>${h(w.note)}${w.own?"":` <i>(from ${h(w.from.name)})</i>`}</small></button>`).join(""):""}`;
+  ${words.length?`<h3>Words it carries</h3>`+words.map(([c,w])=>`<button class="row ${w.kind==="no"?"no":""}" data-c="${c.id}"><b>${w.kind==="no"?"✕ ":""}${c.name}</b><small>${h(w.note)}${w.own?"":` <i>(from ${h(w.from.name)})</i>`}</small></button>`).join(""):""}
+  <a class="cta ghost" href="proof/#/school/${s.id}">Full page for ${h(s.name)} →</a>`;
   wire();
 }
 function showConcept(){
@@ -333,10 +356,11 @@ function showConcept(){
   const total=schools.filter(s=>{const st=conceptStatus(c,s);return st&&st.kind==="yes"}).length;
   panel.innerHTML=`<div class="era">${c.dev} · ${c.q}</div><h2><i>${c.name}</i></h2>
   <p class="note">${total} of ${schools.length} schools carry the word. ${schools.filter(s=>{const st=conceptStatus(c,s);return st&&st.kind==="no"}).length} reject it. Hollow nodes on the tree are refusals.</p>
-  ${(CONCEPT_SHADOWS[c.id]||[]).length?`<h3>The idea, before the word</h3>`+CONCEPT_SHADOWS[c.id].map(r=>`<div class="root" style="border-color:var(--hl)"><span class="loc">${r[0]}</span><span class="badge todo">to verify</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join(""):""}
-  <h3>The word in the trunk</h3>${c.roots.map(r=>`<div class="root"><span class="loc">${r[0]}</span><span class="badge ${r[3]?"ok":"todo"}">${r[3]?"in database":"to verify"}</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join("")}
+  ${(CONCEPT_SHADOWS[c.id]||[]).length?`<h3>The idea, before the word</h3>`+CONCEPT_SHADOWS[c.id].map(r=>`<div class="root" style="border-color:var(--hl)"><span class="loc">${ploc(r[0])}</span><span class="badge todo">to verify</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join(""):""}
+  <h3>The word in the trunk</h3>${c.roots.map(r=>`<div class="root"><span class="loc">${ploc(r[0])}</span><span class="badge ${r[3]?"ok":"todo"}">${r[3]?"in database":"to verify"}</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join("")}
   <h3>Against the tie</h3><p class="caveat">${h(c.caveat)}</p>
   <a class="cta" href="proof/#/idea/${c.id}">Open this idea as a full page →</a>
+  <a class="cta ghost" href="proof/#/ideas">All 13 ideas →</a>
   <h3>What each branch did with it</h3>${yes.map(([s,st])=>`<button class="row" data-go="${s.id}"><b>${h(s.name)}</b><small>${h(st.note)}</small></button>`).join("")}
   ${no.length?`<h3>Refused by</h3>`+no.map(([s,st])=>`<button class="row no" data-go="${s.id}"><b>✕ ${h(s.name)}</b><small>${h(st.note)}</small></button>`).join(""):""}`;
   wire();
@@ -352,6 +376,11 @@ function wire(){
   panel.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{state.concept=b.dataset.c;state.sel=null;applyState();showConcept()});
   panel.scrollTop=0;if(narrow())panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
+document.getElementById("hub").innerHTML=`<h2>Everything behind the tree</h2><div class="g">
+  <a href="proof/#/schools"><b>Schools</b><small>${schools.length} schools. Each page gives the path from the root, step by step: kept, changed, added.</small><span class="go">Open the schools →</span></a>
+  <a href="proof/#/passages"><b>Vedic passages</b><small>${PSET.size} passages from the hymns to the Upaniṣads, each set beside the school texts that reach it.</small><span class="go">Open the passages →</span></a>
+  <a href="proof/#/ideas"><b>Ideas</b><small>${CONCEPTS.map(c=>c.name).slice(0,6).join(", ")} and ${CONCEPTS.length-6} more, each followed up the branches.</small><span class="go">Open the ideas →</span></a>
+  <a href="proof/#/method"><b>Method</b><small>What a path is, what a direct shadow is, the grades, and what is still to verify.</small><span class="go">Read the method →</span></a></div>`;
 draw();showIntro();
 if(byId[location.hash.slice(1)])select(location.hash.slice(1));
 const unhv=()=>svg.querySelectorAll(".hv,.hov").forEach(x=>x.classList.remove("hv","hov"));
