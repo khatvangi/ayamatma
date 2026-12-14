@@ -37,7 +37,7 @@ h1 em{color:var(--tA);font-style:italic}
 .concepts>span{color:var(--mute);margin-right:4px}
 .cbtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:4px 10px;font-family:Georgia,serif;font-style:italic;font-size:15px}
 .cbtn[aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:#fff}
-main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;max-width:1500px;margin:0 auto;padding:10px 28px 30px;align-items:start}
+main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;max-width:1500px;margin:0 auto;padding:10px 28px 30px;align-items:start}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
 svg{display:block;width:100%;min-width:900px;height:auto}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
@@ -66,34 +66,44 @@ footer a{color:inherit}
 .prop{fill:none;stroke:var(--bark2);stroke-width:1.6;opacity:.75}
 .nd{cursor:pointer}
 .nd circle{stroke:var(--panel);stroke-width:2.5}
-.nd text,.lab{font:13px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
-.nd.big text{font-weight:700;font-size:14.5px}
+.nd text,.lab{font:16px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.nd.big text{font-weight:700;font-size:18px}
 .nd:hover circle,.nd:focus circle{stroke:var(--hl);stroke-width:3}
 .nd:focus{outline:none}
 .nd.sel circle{stroke:var(--hl);stroke-width:4}
 .dim{opacity:.16}
 .nd.no circle{fill:var(--panel)!important;stroke-width:3}
 .cnote{font:italic 12px Georgia,serif;fill:var(--hl)}
-.stratum{cursor:pointer}.stratum text{font:600 12px system-ui,sans-serif;fill:var(--barkText);pointer-events:none}
+.stratum{cursor:pointer}.stratum text{font:600 14px system-ui,sans-serif;fill:var(--barkText);pointer-events:none}
 .stratum:hover path{filter:brightness(1.15)}
-.soiltxt{font:italic 12px Georgia,serif;fill:var(--mute)}
-.vedatxt{font:600 13px system-ui,sans-serif;fill:var(--ink)}
+.soiltxt{font:italic 14px Georgia,serif;fill:var(--mute)}
+.vedatxt{font:600 16px system-ui,sans-serif;fill:var(--ink)}
 .sh{fill:none;stroke:var(--hl);stroke-linecap:round;pointer-events:none;opacity:.28;transition:opacity .15s}
 .sh.s3{stroke-width:1.6}.sh.s2{stroke-width:1.2;stroke-dasharray:6 4}.sh.s1{stroke-width:1;stroke-dasharray:1.5 5}
 .sh.on{opacity:.95;stroke-width:2.6}.sh.off{opacity:0}
-svg.noshadow .sh:not(.on){opacity:0}
+svg.noshadow .sh:not(.on):not(.hov){opacity:0}
+.sh.hov{opacity:.9!important;stroke-width:2.2}
+svg.busy .sh:not(.hov):not(.on){opacity:.08}
 .badge.s3{background:var(--hl);color:#fff}.badge.s2{border:1px solid var(--hl);color:var(--hl)}.badge.s1,.badge.s0{border:1px dashed var(--mute);color:var(--mute)}.badge.late{border:1px solid var(--tD);color:var(--tD)}
-.shd{border-left:3px solid var(--hl);padding:2px 0 4px 12px;margin:0 0 12px}.shd b{display:block}.shd .sa{font-style:italic;display:block}.shd.s0{border-left-color:var(--line)}
-.toggle{margin-left:auto;border:1px solid var(--hl);color:var(--hl);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif}.toggle[aria-pressed=true]{background:var(--hl);color:#fff}
-.axis{font:11px system-ui,sans-serif;fill:var(--mute);letter-spacing:.08em}
-@media (max-width:1000px){main{grid-template-columns:1fr;padding:10px 12px 24px}aside{position:static;max-height:none}header,footer{padding-left:14px;padding-right:14px}}
+.shd{border-left:3px solid var(--hl);padding:2px 0 4px 12px;margin:0 0 12px}.shd b{display:block}.shd .sa{font-style:italic;display:block}.shd .note{display:block}.shd.s0{border-left-color:var(--line)}
+.toggle{border:1px solid var(--hl);color:var(--hl);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif}.toggle[aria-pressed=true]{background:var(--hl);color:#fff}
+.axis{font:13px system-ui,sans-serif;fill:var(--mute);letter-spacing:.08em}
+.home{font:600 12px/1 system-ui,sans-serif;letter-spacing:.06em;color:var(--mute);text-decoration:none;float:right}
+.home:hover{color:var(--ink)}
+.find{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;font:14px system-ui,sans-serif;min-width:210px}
+.reset{float:right;border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font:600 12px system-ui,sans-serif;color:var(--mute)}
+.totree{display:none}
+details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summary{cursor:pointer;font:600 13px system-ui,sans-serif}
+@media (max-width:1000px){svg{min-width:1250px}.totree{display:inline-block;margin:0 0 10px;border:1px solid var(--hl);color:var(--hl);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif}.find{flex:1}main{grid-template-columns:1fr;padding:10px 12px 24px}aside{position:static;max-height:none}header,footer{padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
 <header>
+  <a class="home" href="/">← ayamatma.com</a>
   <div class="kicker">वटवृक्ष · Vaṭa Vṛkṣa</div>
   <h1>One root. <em>Many trunks.</em></h1>
-  <p class="lede"><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws Indian philosophy as 44 parallel threads, with the Veda as one thread among them. This page turns that picture over. It keeps the same 44 schools and starts at the root. <b>Do not look for the word. Look for the shadow.</b> A school may never say <i>karma</i> or <i>ātman</i> the Vedic way, yet the idea it builds on, or argues with, is already standing in the hymns, the ritual prose or the Upaniṣads. Each blue thread runs from a school's doctrine to the place in the trunk where its shadow falls.</p>
+  <p class="lede">The 44 schools of Indian philosophy, drawn from the root. <b>Do not look for the word. Look for the shadow:</b> the place in the Vedic corpus where a school's idea already stands. Tap a school to see its shadows.</p>
+  <details class="more"><summary>What is this?</summary><p><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws Indian philosophy as 44 parallel threads, with the Veda as one thread among them. This page turns that picture over and keeps the same 44 schools. A school may never say <i>karma</i> or <i>ātman</i> the Vedic way, yet the idea it builds on, or argues with, is already in the hymns, the ritual prose or the Upaniṣads. Each blue thread runs from a school to the layer of the trunk where its shadow falls.</p></details>
   <div class="bar" id="bar" aria-hidden="true"></div>
   <div class="barcap" id="barcap"></div>
   <div class="tally" id="tally" role="group" aria-label="Filter by kind of tie"></div>
@@ -132,7 +142,7 @@ function draw(){
   const soil=g();
   soil.appendChild(el("path",{d:`M0 ${GROUND} Q800 ${GROUND-14} 1600 ${GROUND} L1600 960 L0 960Z`,fill:"var(--soil)"}));
   soil.appendChild(el("path",{d:`M0 ${GROUND+70} Q800 ${GROUND+50} 1600 ${GROUND+70} L1600 960 L0 960Z`,fill:"var(--soil2)",opacity:.5}));
-  soil.appendChild(el("text",{x:18,y:GROUND+22,class:"axis"},"THE ROOT · FOUR VEDAS"));
+  soil.appendChild(el("text",{x:18,y:946,class:"axis"},"THE ROOT · FOUR VEDAS"));
   soil.appendChild(el("text",{x:18,y:28,class:"axis"},"↑ LATER"));
   // main roots → four Vedas
   VEDAS.forEach(v=>{
@@ -236,6 +246,10 @@ order.forEach(k=>{const b=document.createElement("button");b.className="chip";b.
   b.innerHTML=`<i style="background:${TIES[k].color}"></i>${TIES[k].name} <b>${counts[k]}</b>`;
   b.onclick=()=>{state.tie=state.tie===k?null:k;state.sel=null;applyState();state.tie?showTie(k):(state.concept?showConcept():showIntro())};tally.appendChild(b)});
 const cwrap=document.getElementById("concepts");
+{const f=document.createElement("input");f.className="find";f.setAttribute("list","schools");f.placeholder="Find a school…";f.setAttribute("aria-label","Find a school");
+ const dl=document.createElement("datalist");dl.id="schools";schools.forEach(s=>{const o=document.createElement("option");o.value=s.full||s.name;dl.appendChild(o)});document.body.appendChild(dl);
+ const go=()=>{const q=f.value.trim().toLowerCase();if(!q)return;const s=schools.find(s=>(s.full||s.name).toLowerCase()===q)||schools.find(s=>((s.full||"")+" "+s.name).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));if(s){select(s.id);f.value="";f.blur()}};
+ f.addEventListener("change",go);f.addEventListener("keydown",e=>{if(e.key==="Enter")go()});tally.appendChild(f)}
 {const t=document.createElement("button");t.className="toggle";t.id="toggle";t.textContent="All shadows";t.onclick=()=>{state.all=!state.all;applyState()};tally.appendChild(t)}
 CONCEPTS.forEach(c=>{const b=document.createElement("button");b.className="cbtn";b.dataset.c=c.id;b.textContent=c.name;b.title=c.q;
   b.onclick=()=>{state.concept=state.concept===c.id?null:c.id;state.sel=null;applyState();state.concept?showConcept():(state.tie?showTie(state.tie):showIntro())};cwrap.appendChild(b)});
@@ -295,13 +309,22 @@ function showConcept(){
   ${no.length?`<h3>Refused by</h3>`+no.map(([s,st])=>`<button class="row no" data-go="${s.id}"><b>✕ ${h(s.name)}</b><small>${h(st.note)}</small></button>`).join(""):""}`;
   wire();
 }
+const narrow=()=>matchMedia("(max-width:1000px)").matches;
+function reset(){state.tie=null;state.concept=null;state.sel=null;applyState();showIntro()}
 function wire(){
+  panel.insertAdjacentHTML("afterbegin",`<button class="reset" id="reset">✕ Start over</button><button class="totree" id="totree">↑ Back to the tree</button>`);
+  document.getElementById("reset").onclick=()=>{reset();if(narrow())document.querySelector(".stage").scrollIntoView({behavior:"smooth"})};
+  document.getElementById("totree").onclick=()=>document.querySelector(".stage").scrollIntoView({behavior:"smooth"});
   panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go));
   panel.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>showStratum(STRATA.find(x=>x.id===b.dataset.st)));
   panel.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{state.concept=b.dataset.c;state.sel=null;applyState();showConcept()});
-  panel.scrollTop=0;
+  panel.scrollTop=0;if(narrow())panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 draw();showIntro();
+svg.addEventListener("pointerover",e=>{const n=e.target.closest(".nd");svg.querySelectorAll(".sh.hov").forEach(x=>x.classList.remove("hov"));svg.classList.toggle("busy",!!n);
+  if(n)for(let p=byId[n.dataset.id];p;p=byId[p.parent])svg.querySelectorAll(`.sh[data-sh="${p.id}"]`).forEach(x=>x.classList.add("hov"))});
+svg.addEventListener("pointerleave",()=>{svg.classList.remove("busy");svg.querySelectorAll(".sh.hov").forEach(x=>x.classList.remove("hov"))});
+{const st=document.querySelector(".stage");st.scrollLeft=(st.scrollWidth-st.clientWidth)/2}
 </script>
 </body>
 </html>
