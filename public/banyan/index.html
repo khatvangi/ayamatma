@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vaṭa Vṛkṣa: the banyan of Indian thought, from the root</title>
-<meta name="description" content="Forty-four schools of Indian philosophy drawn as one banyan, each graded by how it is tied to the Vedic corpus.">
+<meta name="description" content="Forty-four schools of Indian philosophy drawn as one banyan. Follow any school, step by step, down to the Veda.">
+<meta property="og:title" content="Vaṭa Vṛkṣa: the banyan of Indian thought">
+<meta property="og:description" content="Forty-four schools of Indian philosophy drawn as one banyan. Follow any school, step by step, down to the Veda.">
 <style>
 :root{
   --bg:#f6f1e4;--panel:#fffaf0;--ink:#2b2318;--mute:#6f6453;--line:#d9cfba;--soil:#e7dcc3;--soil2:#d8caa9;
   --bark:#6b4a2b;--bark2:#8a6540;--barkText:#fff6e2;
-  --tA:#2f6b3a;--tB:#7d9a2b;--tC:#c0851a;--tD:#b3452d;--tE:#6f7480;--hl:#1d4f91;
+  --tA:#2f6b3a;--tB:#7d9a2b;--tC:#c0851a;--tD:#b3452d;--tE:#6f7480;--hl:#1d4f91;--leaf:#6c9a3f;--hlwash:#e4ecf7;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#17140f;--panel:#201c15;--ink:#efe6d2;--mute:#a79b85;--line:#3a3327;--soil:#241f17;--soil2:#2e281d;
   --bark:#8a6540;--bark2:#a5794c;--barkText:#1a140c;
-  --tA:#5fae6d;--tB:#a9c653;--tC:#e0a63c;--tD:#e0735a;--tE:#9aa0ad;--hl:#7fb2f0;
+  --tA:#5fae6d;--tB:#a9c653;--tC:#e0a63c;--tD:#e0735a;--tE:#9aa0ad;--hl:#7fb2f0;--leaf:#8fbf5f;--hlwash:#1c2636;
 }}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Georgia,"Iowan Old Style","Palatino Linotype",serif}
@@ -38,7 +40,7 @@ h1 em{color:var(--tA);font-style:italic}
 .cbtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:4px 10px;font-family:Georgia,serif;font-style:italic;font-size:15px}
 .cbtn[aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:#fff}
 main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;max-width:1500px;margin:0 auto;padding:10px 28px 30px;align-items:start}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto}
 svg{display:block;width:100%;min-width:900px;height:auto}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:sticky;top:60px;max-height:calc(100vh - 72px);overflow:auto}
 aside h2{font-size:22px;margin:2px 0 2px;line-height:1.2}
@@ -77,7 +79,7 @@ a.row{text-decoration:none;color:inherit}a.row b{color:var(--hl)}
 .cta.ghost{background:transparent;color:var(--hl);border:1px solid var(--hl)}
 .hub{max-width:1500px;margin:0 auto;padding:0 28px 26px}
 .hub h2{font-size:20px;margin:6px 0 10px}
-.hub .g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hub .g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .hub a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .hub a:hover{border-color:var(--hl)}
 .hub b{display:block;font-size:18px}.hub small{display:block;color:var(--mute);font:13.5px/1.4 system-ui,sans-serif;margin-top:4px}
@@ -114,46 +116,67 @@ nav.top .in{max-width:1500px;margin:0 auto;padding:10px 28px;display:flex;align-
 .cta{display:block;text-align:center;text-decoration:none;background:var(--hl);color:#fff;border-radius:10px;padding:10px 14px;font:600 14px system-ui,sans-serif;margin:12px 0 4px}
 .home{font:600 12px/1 system-ui,sans-serif;letter-spacing:.06em;color:var(--mute);text-decoration:none;float:right}
 .home:hover{color:var(--ink)}
-.find{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;font:14px system-ui,sans-serif;min-width:210px}
+.sbox{position:relative;margin-left:auto}
+.find{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:14px system-ui,sans-serif;width:300px;max-width:100%}
+.find:focus{outline:2px solid var(--hl);outline-offset:1px}
+.res{position:absolute;right:0;top:calc(100% + 6px);width:min(440px,92vw);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:9}
+.res a{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;color:inherit;font:14px system-ui,sans-serif;cursor:pointer}
+.res a.on,.res a:hover{background:var(--hlwash)}
+.res a span{font:600 10.5px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.res a small{display:block;color:var(--mute);font-size:12.5px}
+.res .none{padding:10px;color:var(--mute);font:14px system-ui,sans-serif}
+.stagewrap{position:relative;min-width:0}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:4px;z-index:2}
+.zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font:600 17px system-ui,sans-serif;line-height:1}
+.zoom button:hover{border-color:var(--hl);color:var(--hl)}
+.canopy{fill:var(--leaf);opacity:.085;pointer-events:none}
+.bark{fill:none;stroke:#000;opacity:.13;stroke-width:1.4;pointer-events:none;stroke-linecap:round}
+.vok{color:var(--tA);font:600 11px system-ui,sans-serif;margin-left:6px;white-space:nowrap}
+.pp{border-top:1px solid var(--line);padding:6px 0}.pp b{font-weight:600}.pp small{display:block;color:var(--mute);font-size:13.5px}
 .reset{float:right;border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font:600 12px system-ui,sans-serif;color:var(--mute)}
 .totree{display:none}
 details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summary{cursor:pointer;font:600 13px system-ui,sans-serif}
-@media (max-width:1000px){svg{min-width:1250px}.totree{display:inline-block;margin:0 0 10px;border:1px solid var(--hl);color:var(--hl);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif}.find{flex:1}main{grid-template-columns:1fr;padding:10px 12px 24px}aside{position:static;max-height:none}header,footer{padding-left:14px;padding-right:14px}}
+@media (max-width:1000px){.sbox{flex:1 1 100%;margin-left:0}.find{width:100%}.res{left:0;right:auto}svg{min-width:1250px}.totree{display:inline-block;margin:0 0 10px;border:1px solid var(--hl);color:var(--hl);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif}main{grid-template-columns:1fr;padding:10px 12px 24px}aside{position:static;max-height:none}header,footer{padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="in">
   <a class="brand" href="./">Vaṭa <span>Vṛkṣa</span></a>
   <a class="tab" aria-current="page" href="./">Tree</a>
+  <a class="tab" href="proof/#/case">The case</a>
   <a class="tab" href="proof/#/schools">Schools</a>
   <a class="tab" href="proof/#/passages">Vedic passages</a>
   <a class="tab" href="proof/#/ideas">Ideas</a>
   <a class="tab" href="proof/#/method">Method</a>
-  <a class="tab" style="margin-left:auto" href="/">← ayamatma.com</a>
+  <div class="sbox"><input class="find" id="find" type="search" autocomplete="off" placeholder="Search schools, people, passages…  ( / )" aria-label="Search"><div class="res" id="res" hidden></div></div>
+  <a class="tab" href="/">← ayamatma.com</a>
 </div></nav>
 <header>
   <div class="kicker">वटवृक्ष · Vaṭa Vṛkṣa</div>
   <h1>One root. <em>Many trunks.</em></h1>
   <p class="lede">Forty-four schools of Indian philosophy, drawn the way they grew. <b>One leads to another.</b> A school takes what the school below it held, changes part of it and adds a doctrine of its own. The next school starts from there. Tap any school and follow it down to the hymns.</p>
-  <details class="more"><summary>What is this?</summary><p><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws these same 44 schools as parallel threads and makes the Veda one thread among them. I think that picture is upside down. The Veda is the root, and the schools grew from it. I do not go looking for the word. A school may never say <i>karma</i> or <i>ātman</i> the Vedic way. I look for the idea, and the idea is in the hymns, the ritual prose or the Upaniṣads before the school has a name. Most schools do not touch the Veda directly. Yogācāra stands on Madhyamaka, Madhyamaka on early Buddhism, and early Buddhism on the Upaniṣads it argues with. Where a school's own text does reach straight back, a blue thread marks it. Turn on <i>Direct shadows</i> to see them all.</p></details>
+  <details class="more"><summary>What is this?</summary><p><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws these same 44 schools as threads along a timeline. The Veda is one thread among them, and sixteen schools hang from nothing. I think that picture is upside down. The Veda is the root, and the schools grew from it. <a href="proof/#/case" style="color:inherit">I make the case here.</a> I do not go looking for the word. A school may never say <i>karma</i> or <i>ātman</i> the Vedic way. I look for the idea, and the idea is in the hymns, the ritual prose or the Upaniṣads before the school has a name. Most schools do not touch the Veda directly. Yogācāra stands on Madhyamaka, Madhyamaka on early Buddhism, and early Buddhism on the Upaniṣads it argues with. Where a school's own text does reach straight back, a blue thread marks it. Turn on <i>Direct shadows</i> to see them all.</p></details>
   <div class="bar" id="bar" aria-hidden="true"></div>
   <div class="barcap" id="barcap"></div>
   <div class="tally" id="tally" role="group" aria-label="Filter by kind of tie"></div>
   <div class="concepts" id="concepts" role="group" aria-label="Follow a word up the tree"><span>Follow an idea up the tree:</span></div>
 </header>
 <main>
-  <div class="stage"><svg id="tree" viewBox="0 0 1600 960" role="group" aria-label="Banyan tree of 44 schools rooted in the Vedic corpus"></svg></div>
+  <div class="stagewrap"><div class="zoom" role="group" aria-label="Zoom"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="zfit" title="Fit the whole tree" aria-label="Fit the whole tree" style="font-size:13px">fit</button></div>
+  <div class="stage"><svg id="tree" viewBox="0 0 1600 960" role="group" aria-label="Banyan tree of 44 schools rooted in the Vedic corpus"></svg></div></div>
   <aside id="panel" aria-live="polite"></aside>
 </main>
 <section class="hub" id="hub"></section>
 <footer>
   <p><b>How to read it.</b> Time runs upward from the root. Tap a school and its path lights up, from the hymns through each school it grew out of. A blue thread is a direct shadow, where the school's own text reaches the Veda without going through its parent: solid where the idea is plainly stated in the Vedic text, dashed where half of it or its form is there, dotted where it is only an analogy. Branch colour is the kind of tie, not the family. A dashed branch is dissent: the school rejects the Veda's authority while arguing in its vocabulary. A thin root dropping to the ground means the branch also stands on soil of its own. Leafless twigs are schools whose texts are lost.</p>
-  <p><b>What this does and does not show.</b> The grades follow the relation types of my <i>vedic_concept_genealogy</i> research protocol: explicit citation, semantic precursor, shared problem, documented critique, debated influence. Only the karma passages are checked into that database so far. Every other locator here is a standard citation that I still have to verify, so check the source before you quote one. A shadow shows that the idea was present in the Vedic corpus. Where the Upaniṣad cited is usually dated after the Buddha, I flag the shadow <i>late</i> and leave priority open.</p>
+  <p><b>What this does and does not show.</b> The grades follow the relation types of my <i>vedic_concept_genealogy</i> research protocol: explicit citation, semantic precursor, shared problem, documented critique, debated influence. I have checked 86 of the 132 citations in the direct proofs against a source text. Those carry a green tick. The rest are standard citations from memory, so check the source before you quote one. The method page lists what I checked against. A shadow shows that the idea was present in the Vedic corpus. Where the Upaniṣad cited is usually dated after the Buddha, I flag the shadow <i>late</i> and leave priority open.</p>
   <p>School list and dates after darshanamap.com. Summaries are paraphrase, not translation.</p>
 </footer>
 <script src="data.js"></script>
 <script src="shadows.js"></script>
 <script src="lineage.js"></script>
+<script src="verified.js"></script>
+<script src="people.js"></script>
 <script>
 const NS="http://www.w3.org/2000/svg", svg=document.getElementById("tree"), panel=document.getElementById("panel");
 const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
@@ -182,6 +205,16 @@ function draw(){
   soil.appendChild(el("path",{d:`M0 ${GROUND+70} Q800 ${GROUND+50} 1600 ${GROUND+70} L1600 960 L0 960Z`,fill:"var(--soil2)",opacity:.5}));
   soil.appendChild(el("text",{x:18,y:946,class:"axis"},"THE ROOT · FOUR VEDAS"));
   soil.appendChild(el("text",{x:18,y:28,class:"axis"},"↑ LATER"));
+  const defs=svg.appendChild(el("defs"));
+  const lg=defs.appendChild(el("linearGradient",{id:"shade",x1:0,x2:1,y1:0,y2:0}));
+  [[0,.34],[.3,0],[.62,0],[1,.38]].forEach(([o,a])=>lg.appendChild(el("stop",{offset:o,"stop-color":"#000","stop-opacity":a})));
+  // canopy: soft foliage behind every living limb
+  const cg=g();
+  schools.forEach(s=>{if(!s.parent||s.dead)return;const r=Math.min(92,40+weight(s)*6);
+    cg.appendChild(el("ellipse",{class:"canopy",cx:s.x,cy:s.y-8,rx:r*1.25,ry:r}));
+    const p=byId[s.parent];if(p)cg.appendChild(el("ellipse",{class:"canopy",cx:(s.x+p.x)/2,cy:(s.y+p.y)/2-6,rx:r,ry:r*.8}))});
+  // buttress: the trunk flares into the ground
+  soil.appendChild(el("path",{d:`M${TX-44} 750 Q${TX-58} ${GROUND-6} ${TX-150} ${GROUND+8} L${TX+150} ${GROUND+8} Q${TX+58} ${GROUND-6} ${TX+44} 750Z`,fill:"var(--bark)"}));
   // main roots → four Vedas
   VEDAS.forEach(v=>{
     soil.appendChild(el("path",{d:`M${TX+(v.x-TX)*.12} ${GROUND-4} C${TX+(v.x-TX)*.3} ${GROUND+50}, ${v.x} ${v.y-70}, ${v.x} ${v.y-18}`,class:"edge",stroke:"var(--bark)","stroke-width":13}));
@@ -229,6 +262,10 @@ function draw(){
     gs.addEventListener("click",()=>showStratum(st));gs.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showStratum(st)}});
     tr.appendChild(gs);
   });
+  // roundness and grain on the trunk
+  const tw=g();
+  tw.appendChild(el("path",{d:`M${TX-halfW(GROUND)} ${GROUND} L${TX-halfW(440)} 440 L${TX-26} 440 L${TX-26} 380 L${TX+26} 380 L${TX+26} 440 L${TX+halfW(440)} 440 L${TX+halfW(GROUND)} ${GROUND}Z`,fill:"url(#shade)","pointer-events":"none"}));
+  [-30,-17,-4,9,22,33].forEach((o,i)=>tw.appendChild(el("path",{class:"bark",d:`M${TX+o*1.25} ${GROUND-6} C${TX+o*1.2+5} 700, ${TX+o-6} 600, ${TX+o*.8+(i%2?4:-3)} ${470+i*9}`})));
   // nodes
   const ng=g();
   schools.forEach(s=>{
@@ -286,10 +323,6 @@ order.forEach(k=>{const b=document.createElement("button");b.className="chip";b.
   b.innerHTML=`<i style="background:${TIES[k].color}"></i>${TIES[k].name} <b>${counts[k]}</b>`;
   b.onclick=()=>{state.tie=state.tie===k?null:k;state.sel=null;applyState();state.tie?showTie(k):(state.concept?showConcept():showIntro())};tally.appendChild(b)});
 const cwrap=document.getElementById("concepts");
-{const f=document.createElement("input");f.className="find";f.setAttribute("list","schools");f.placeholder="Find a school…";f.setAttribute("aria-label","Find a school");
- const dl=document.createElement("datalist");dl.id="schools";schools.forEach(s=>{const o=document.createElement("option");o.value=s.full||s.name;dl.appendChild(o)});document.body.appendChild(dl);
- const go=()=>{const q=f.value.trim().toLowerCase();if(!q)return;const s=schools.find(s=>(s.full||s.name).toLowerCase()===q)||schools.find(s=>((s.full||"")+" "+s.name).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q.normalize("NFD").replace(/[\u0300-\u036f]/g,"")));if(s){select(s.id);f.value="";f.blur()}};
- f.addEventListener("change",go);f.addEventListener("keydown",e=>{if(e.key==="Enter")go()});tally.appendChild(f)}
 {const t=document.createElement("button");t.className="toggle";t.id="toggle";t.textContent="Direct shadows";t.title="Show every place where a school\u2019s own text reaches the Veda directly";t.onclick=()=>{state.all=!state.all;applyState()};tally.appendChild(t)}
 CONCEPTS.forEach(c=>{const b=document.createElement("button");b.className="cbtn";b.dataset.c=c.id;b.textContent=c.name;b.title=c.q;
   b.onclick=()=>{state.concept=state.concept===c.id?null:c.id;state.sel=null;applyState();state.concept?showConcept():(state.tie?showTie(state.tie):showIntro())};cwrap.appendChild(b)});
@@ -299,11 +332,12 @@ const tieBadge=k=>`<span class="tie"><i style="background:${TIES[k].color}"></i>
 function showIntro(){
   panel.innerHTML=`<h2>Follow the path</h2><p>Tap a school. Its path lights up from the root, and this panel lists every step: what it kept, what it changed, what it added. Tap a band of the trunk to read that layer. Or pick an idea above and follow it up the branches.</p>
   <p class="note">A school far out on a limb reaches the root through the schools beneath it. That is how a tree grows.</p>
+  <a class="cta" href="proof/#/case">Read the case in five minutes →</a>
   <h3>Go deeper</h3>
   <a class="row" href="proof/#/schools"><b>Schools →</b><small>All ${schools.length}, each with its path from the root and its texts.</small></a>
   <a class="row" href="proof/#/passages"><b>Vedic passages →</b><small>${PSET.size} passages, each with the schools that reach it.</small></a>
   <a class="row" href="proof/#/ideas"><b>Ideas →</b><small>${CONCEPTS.length} ideas followed from the trunk to the branches.</small></a>
-  <a class="row" href="proof/#/method"><b>Method →</b><small>How I built the proof and what I have not checked yet.</small></a>
+  <a class="row" href="proof/#/method"><b>Method →</b><small>How I built the proof, what I checked it against and what is still open.</small></a>
   <h3>Direct shadows</h3>
   <p><span class="badge s3" style="margin:0 6px 0 0">clear</span><span class="note">The idea is stated in the Vedic text.</span></p>
   <p><span class="badge s2" style="margin:0 6px 0 0">partial</span><span class="note">Half the idea, or its form, is there.</span></p>
@@ -339,9 +373,10 @@ function select(id){
   <div class="stp cur" style="--c:${TIES[s.tie].color}"><b>${h(s.name)}</b><dl>${STEP[s.id]?`<dt>Kept</dt><dd>${h(STEP[s.id][0])}</dd><dt>Changed</dt><dd>${h(STEP[s.id][1])}</dd>`:""}<dt>Added</dt><dd>${h(s.adds)}</dd></dl></div>
   <a class="cta" href="proof/#/school/${s.id}">Open the full path and the texts →</a>
   ${(()=>{const all=shadowsOf(s),mine=all.filter(x=>x.own),inh=all.filter(x=>!x.own&&x.st);
-    const card=x=>`<div class="shd s${x.k}"><b>${h(x.d)}</b>${x.loc?`<span class="loc" style="font:600 13px system-ui,sans-serif">${x.st?ploc(x.loc):h(x.loc)}</span>`:""}<span class="badge s${x.k}">${STRENGTH[x.k]}</span>${x.late?`<span class="badge late">late</span>`:""}${x.sa?`<span class="sa">${h(x.sa)}</span>`:""}<span class="note">${h(x.gloss)}</span></div>`;
+    const card=x=>`<div class="shd s${x.k}"><b>${h(x.d)}</b>${x.loc?`<span class="loc" style="font:600 13px system-ui,sans-serif">${x.st?ploc(x.loc):h(x.loc)}</span>`:""}<span class="badge s${x.k}">${STRENGTH[x.k]}</span>${x.late?`<span class="badge late">late</span>`:""}${verOf(x.loc)?`<span class="vok" title="${VSRC[verOf(x.loc)][1]}">✓ checked</span>`:""}${x.sa?`<span class="sa">${h(x.sa)}</span>`:""}<span class="note">${h(x.gloss)}</span></div>`;
     return `<h3>Its own direct shadows</h3>${mine.map(card).join("")||`<p class="note">None. It reaches the root through ${h(path.length>1?path[path.length-2].name:(st?st.name:"its own soil"))}.</p>`}`+
       (inh.length?`<h3>Carried up from below</h3>`+inh.map(x=>`<button class="row" data-go="${x.from.id}"><b>${h(x.d)}</b><small>${h(x.loc)} · via ${h(x.from.name)}</small></button>`).join(""):"")})()}
+  ${(PEOPLE[s.id]||[]).length?`<h3>People and texts</h3>`+PEOPLE[s.id].slice(0,3).map(p=>`<div class="pp"><b>${h(p[0])}</b> <span class="era">${h(p[1])}</span><small>${h(p[2])}</small></div>`).join("")+(PEOPLE[s.id].length>3?`<a class="plink" href="proof/#/school/${s.id}" style="font:13px system-ui,sans-serif">${PEOPLE[s.id].length-3} more on the full page →</a>`:""):""}
   <h3>Where it names the Veda</h3><p>${h(s.anchor)}</p>
   <h3>Against the tie</h3><p class="caveat">${h(s.caveat)}</p>
   ${(kids[s.id]||[]).length?`<h3>What grows from here</h3>`+kids[s.id].map(k=>`<button class="row" data-go="${k.id}"><b>${h(k.name)}</b><small>${h((STEP[k.id]||["",""])[1])}</small></button>`).join(""):""}
@@ -356,8 +391,8 @@ function showConcept(){
   const total=schools.filter(s=>{const st=conceptStatus(c,s);return st&&st.kind==="yes"}).length;
   panel.innerHTML=`<div class="era">${c.dev} · ${c.q}</div><h2><i>${c.name}</i></h2>
   <p class="note">${total} of ${schools.length} schools carry the word. ${schools.filter(s=>{const st=conceptStatus(c,s);return st&&st.kind==="no"}).length} reject it. Hollow nodes on the tree are refusals.</p>
-  ${(CONCEPT_SHADOWS[c.id]||[]).length?`<h3>The idea, before the word</h3>`+CONCEPT_SHADOWS[c.id].map(r=>`<div class="root" style="border-color:var(--hl)"><span class="loc">${ploc(r[0])}</span><span class="badge todo">to verify</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join(""):""}
-  <h3>The word in the trunk</h3>${c.roots.map(r=>`<div class="root"><span class="loc">${ploc(r[0])}</span><span class="badge ${r[3]?"ok":"todo"}">${r[3]?"in database":"to verify"}</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join("")}
+  ${(CONCEPT_SHADOWS[c.id]||[]).length?`<h3>The idea, before the word</h3>`+CONCEPT_SHADOWS[c.id].map(r=>`<div class="root" style="border-color:var(--hl)"><span class="loc">${ploc(r[0])}</span><span class="badge ${verOf(r[0])?"ok":"todo"}">${verOf(r[0])?"✓ checked":"to verify"}</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join(""):""}
+  <h3>The word in the trunk</h3>${c.roots.map(r=>`<div class="root"><span class="loc">${ploc(r[0])}</span><span class="badge ${verOf(r[0])?"ok":"todo"}">${verOf(r[0])?"✓ checked":"to verify"}</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join("")}
   <h3>Against the tie</h3><p class="caveat">${h(c.caveat)}</p>
   <a class="cta" href="proof/#/idea/${c.id}">Open this idea as a full page →</a>
   <a class="cta ghost" href="proof/#/ideas">All 13 ideas →</a>
@@ -377,10 +412,11 @@ function wire(){
   panel.scrollTop=0;if(narrow())panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.getElementById("hub").innerHTML=`<h2>Everything behind the tree</h2><div class="g">
-  <a href="proof/#/schools"><b>Schools</b><small>${schools.length} schools. Each page gives the path from the root, step by step: kept, changed, added.</small><span class="go">Open the schools →</span></a>
+  <a href="proof/#/case"><b>The case</b><small>The claim, the evidence, where I differ from darshanamap and where my case is weak. Five minutes.</small><span class="go">Read the case →</span></a>
+  <a href="proof/#/schools"><b>Schools</b><small>${schools.length} schools. Each page gives the path from the root, step by step, with the people and texts that carried it.</small><span class="go">Open the schools →</span></a>
   <a href="proof/#/passages"><b>Vedic passages</b><small>${PSET.size} passages from the hymns to the Upaniṣads, each set beside the school texts that reach it.</small><span class="go">Open the passages →</span></a>
   <a href="proof/#/ideas"><b>Ideas</b><small>${CONCEPTS.map(c=>c.name).slice(0,6).join(", ")} and ${CONCEPTS.length-6} more, each followed up the branches.</small><span class="go">Open the ideas →</span></a>
-  <a href="proof/#/method"><b>Method</b><small>What a path is, what a direct shadow is, how I grade, and what I have not verified yet.</small><span class="go">Read the method →</span></a></div>`;
+  <a href="proof/#/method"><b>Method</b><small>What a path is, what a direct shadow is, how I grade, and which citations I have checked against the text.</small><span class="go">Read the method →</span></a></div>`;
 draw();showIntro();
 if(byId[location.hash.slice(1)])select(location.hash.slice(1));
 const unhv=()=>svg.querySelectorAll(".hv,.hov").forEach(x=>x.classList.remove("hv","hov"));
@@ -388,7 +424,37 @@ svg.addEventListener("pointerover",e=>{const n=e.target.closest(".nd");unhv();sv
   if(n){for(let q=byId[n.dataset.id];q;q=byId[q.parent])svg.querySelectorAll(`[data-id="${q.id}"]`).forEach(x=>x.classList.add("hv"));
     svg.querySelectorAll(`.sh[data-sh="${n.dataset.id}"]`).forEach(x=>x.classList.add("hov"))}});
 svg.addEventListener("pointerleave",()=>{svg.classList.remove("busy");unhv()});
-{const st=document.querySelector(".stage");st.scrollLeft=(st.scrollWidth-st.clientWidth)/2}
+const stage=document.querySelector(".stage");let Z=1;
+function zoom(z){Z=Math.max(1,Math.min(3,z));const cx=(stage.scrollLeft+stage.clientWidth/2)/stage.scrollWidth,cy=(stage.scrollTop+stage.clientHeight/2)/Math.max(1,stage.scrollHeight);
+  if(Z===1){svg.style.width="";svg.style.minWidth="";stage.style.maxHeight=""}else{const w=Math.max(stage.clientWidth,narrow()?1250:900)*Z;svg.style.width=w+"px";svg.style.minWidth=w+"px";stage.style.maxHeight="82vh"}
+  stage.scrollLeft=cx*stage.scrollWidth-stage.clientWidth/2;stage.scrollTop=cy*stage.scrollHeight-stage.clientHeight/2}
+document.getElementById("zin").onclick=()=>zoom(Z+.5);document.getElementById("zout").onclick=()=>zoom(Z-.5);document.getElementById("zfit").onclick=()=>zoom(1);
+stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
+// search
+const fold=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),INDEX=[];
+schools.forEach(x=>INDEX.push(["School",x.full||x.name,()=>select(x.id),x.era,x.name]));
+schools.forEach(x=>(PEOPLE[x.id]||[]).forEach(p=>INDEX.push(["Person",p[0],()=>select(x.id),x.name+" · "+p[1],p[2]])));
+CONCEPTS.forEach(c=>INDEX.push(["Idea",c.name,()=>{state.concept=c.id;state.sel=null;state.tie=null;applyState();showConcept()},c.q,c.dev]));
+STRATA.forEach(t=>INDEX.push(["Trunk",t.name,()=>showStratum(t),t.era,""]));
+{const seen={};Object.entries(SH).forEach(([k,l])=>l.forEach(r=>{INDEX.push(["Doctrine",r[0],()=>select(k),byId[k].name+(r[2]?" · "+r[2]:""),r[4]]);if(r[1]&&!seen[r[2]]){seen[r[2]]=1;INDEX.push(["Passage",r[2],"proof/#/passage/"+slug(r[2]),r[3],""])}}))}
+[["The case","proof/#/case"],["Method","proof/#/method"]].forEach(r=>INDEX.push(["Page",r[0],r[1],"",""]));
+INDEX.forEach(r=>{r[5]=fold(r[1]);r[6]=fold(r[3]+" "+r[4])});
+const find=document.getElementById("find"),res=document.getElementById("res");let cur=0,hits=[];
+function search(){const q=fold(find.value.trim());if(!q){res.hidden=true;return}
+  const a=INDEX.filter(r=>r[5].startsWith(q)),b=INDEX.filter(r=>!r[5].startsWith(q)&&r[5].includes(q)),c=INDEX.filter(r=>!r[5].includes(q)&&r[6].includes(q));
+  hits=a.concat(b,c).slice(0,12);cur=0;
+  res.innerHTML=hits.length?hits.map((r,i)=>`<a data-i="${i}" ${typeof r[2]==="string"?`href="${r[2]}"`:`href="#" role="button"`} class="${i?"":"on"}"><span>${r[0]}</span><div>${h(r[1])}${r[3]?`<small>${h(r[3])}</small>`:""}</div></a>`).join(""):`<div class="none">Nothing found for “${h(find.value)}”.</div>`;
+  res.hidden=false}
+const closeRes=()=>{res.hidden=true;find.value="";find.blur()};
+const pick=r=>{if(typeof r[2]==="string")location.href=r[2];else r[2]();closeRes()};
+find.addEventListener("input",search);find.addEventListener("focus",search);
+find.addEventListener("keydown",e=>{if(e.key==="Escape"){closeRes();return}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!hits.length)return;cur=(cur+(e.key==="ArrowDown"?1:hits.length-1))%hits.length;[...res.children].forEach((n,i)=>n.classList.toggle("on",i===cur));res.children[cur].scrollIntoView({block:"nearest"})}
+  if(e.key==="Enter"&&hits[cur])pick(hits[cur])});
+res.addEventListener("click",e=>{const a=e.target.closest("a[data-i]");if(!a)return;const r=hits[+a.dataset.i];if(typeof r[2]!=="string"){e.preventDefault();pick(r)}else setTimeout(closeRes,0)});
+document.addEventListener("click",e=>{if(!e.target.closest(".sbox"))res.hidden=true});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="/"){e.preventDefault();find.focus()}else if(e.key==="Escape"&&(state.sel||state.tie||state.concept))reset()});
 </script>
 </body>
 </html>

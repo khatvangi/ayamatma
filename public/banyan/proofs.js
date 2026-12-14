@@ -46,7 +46,7 @@ nyaya: [
  ["words", "Nyāya Sūtra 1.1.3", "pratyakṣānumānopamānaśabdāḥ pramāṇāni", "'Perception, inference, comparison and testimony are the means of knowledge.'", "Two of the Āraṇyaka's four terms (pratyakṣa, anumāna) are Nyāya's own first two, in the same words."]],
 vaish: [
  ["image", "Vaiśeṣika Sūtra 4.1.1", "sad akāraṇavan nityam", "'What exists and has no cause is eternal.'", "The definition of the atom. Uddālaka's unseen 'minuteness' inside the banyan seed is the same move: the visible great thing rests on an invisible small one. Uddālaka means an essence. The particle is the school's own step."],
- ["words", "Vaiśeṣika Sūtra 1.1.5", "pṛthivy āpas tejo vāyur ākāśam …", "'Earth, water, fire, air, space …' (the first five substances)", "The same five, in the same names, as the Taittirīya's order of emanation."]],
+ ["words", "Vaiśeṣika Sūtra 1.1.5", "pṛthivy āpas tejo vāyur ākāśaṃ kālo dig ātmā mana iti dravyāṇi", "'Earth, water, fire, air, space, time, direction, self and mind are the substances.' (1.1.4 in Candrānanda's text)", "The same five, in the same names, as the Taittirīya's order of emanation."]],
 
 pashu: [
  ["words", "Pāśupata Sūtra 1.1", "athātaḥ paśupateḥ pāśupataṃ yogavidhiṃ vyākhyāsyāmaḥ", "'Now we shall explain the Pāśupata union and rite of Paśupati.'", "The school's name and its God's title are in the Śatarudrīya litany word for word."],
@@ -77,7 +77,7 @@ digambara: [["named", "Bhāgavata Purāṇa 5.3.20; Jinasena, Ādipurāṇa", "v
 thera: [
  ["argument", "Anattalakkhaṇa Sutta, SN 22.59", "netaṃ mama, nesohamasmi, na meso attā", "'This is not mine, this I am not, this is not my self.'", "Yājñavalkya reaches the self by denying it of everything. The Buddha runs the same denial through body, feeling, perception, formations and consciousness, and affirms nothing behind them. The method is the same. Yājñavalkya ends at the self. The Buddha ends with nothing affirmed."],
  ["argument", "Dhammacakkappavattana Sutta, SN 56.11", "yāyaṃ taṇhā ponobbhavikā", "'It is this craving, which leads to renewed existence.'", "Desire as what makes a person and binds him to return, and the ending of desire as release: the second and third noble truths state what BU 4.4.5–7 states."],
- ["argument", "Nidāna Saṃyutta, SN 12.1", "avijjāpaccayā saṅkhārā …", "'With ignorance as condition, formations …'", "The hymn gives creation as a sequence in which desire arises and becomes the seed of mind, with no creator named. Dependent arising is such a sequence, turned from cosmos to person."],
+ ["argument", "Nidāna Saṃyutta, SN 12.1", "avijjāpaccayā, bhikkhave, saṅkhārā …", "'With ignorance as condition, formations …'", "The hymn gives creation as a sequence in which desire arises and becomes the seed of mind, with no creator named. Dependent arising is such a sequence, turned from cosmos to person."],
  ["words", "Sāmaññaphala Sutta, DN 2", "agārasmā anagāriyaṃ pabbajati", "'He goes forth from home into homelessness.'", "The Upaniṣad's renouncers 'bhikṣācaryaṃ caranti'. The Buddhist monk is called bhikkhu, from the same word."],
  ["image", "Sutta Nipāta 5.7 (Upasīva)", "accī yathā vātavegena khittā atthaṃ paleti", "'As a flame blown out by the wind goes to rest and cannot be reckoned …'", "The same picture for the same thing. The Śvetāśvatara is usually dated after the Buddha, so I claim a shared image here and no more."]],
 pudgala: [["argument", "Kathāvatthu 1.1; Bhārahāra Sutta, SN 22.22", "puggalo upalabbhati", "'The person is found [as a real and ultimate fact].'", "Ārtabhāga asks where the person is once every part has dispersed. The Personalists ask the same of the five aggregates and answer: there is a bearer of the burden."]],
@@ -95,8 +95,8 @@ vajra: [
 renjian: [null], navayana: [null],
 
 carvaka: [
- ["argument", "Sarvadarśanasaṃgraha, ch. 1", "caitanyaviśiṣṭadeha evātmā", "'The self is just the body qualified by consciousness.'", "The Upaniṣad records this position, puts it in Virocana's mouth, and names it. The view was known and rejected inside the Veda before it was a school."],
- ["argument", "Bārhaspatya fragment (in Sarvadarśanasaṃgraha)", "kiṇvādibhyo madaśaktivat", "'[Consciousness arises from the elements] like the power to intoxicate from yeast and the rest.'", "Uddālaka says mind is made of food and proves it by starving the mind of his son. The materialist keeps the premise and drops the self."],
+ ["argument", "Reported by Bhagavatpāda, Brahma Sūtra Bhāṣya 1.1.1", "dehamātraṃ caitanyaviśiṣṭam ātmeti prākṛtā janā laukāyatikāś ca pratipannāḥ", "'Ordinary people and the Lokāyatikas hold that the self is just the body qualified by consciousness.'", "The Upaniṣad records this position, puts it in Virocana's mouth, and names it. The view was known and rejected inside the Veda before it was a school."],
+ ["argument", "Reported by Bhagavatpāda, Brahma Sūtra Bhāṣya 3.3.53", "tebhyaś caitanyaṃ madaśaktivad vijñānam", "'Consciousness comes from the elements, like the power to intoxicate.'", "Uddālaka says mind is made of food and proves it by starving the mind of his son. The materialist keeps the premise and drops the self."],
  ["argument", "Verse quoted in Sarvadarśanasaṃgraha", "bhasmībhūtasya dehasya punarāgamanaṃ kutaḥ", "'Once the body is ash, how could it come back?'", "Naciketas says people dispute whether the dead exist. The Kaṭha is usually dated after the Buddha. It shows the doubt was a known position. It does not show when the doubt began."]],
 ajivika: [
  ["words", "Makkhali Gosāla in DN 2", "niyatisaṅgatibhāvapariṇatā", "'[Beings are] changed by fate, chance and nature.'", "The word niyati appears in the Upaniṣad's list of rival causes. The Śvetāśvatara is late. It shows the view being answered and says nothing of where the view began."],

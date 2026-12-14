@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The proof · Vaṭa Vṛkṣa</title>
 <meta name="description" content="For each school of Indian philosophy: the Vedic passage, the school's own text, and how the two connect.">
+<meta property="og:title" content="Vaṭa Vṛkṣa: the proof">
+<meta property="og:description" content="Forty-four schools of Indian philosophy, each followed step by step back to the Veda, with the texts side by side.">
 <style>
 :root{
   --bg:#f6f1e4;--panel:#fffaf0;--ink:#2b2318;--mute:#6f6453;--line:#d9cfba;--wash:#efe7d3;
@@ -27,7 +29,24 @@ nav.top .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-
 .tab{font:600 14px system-ui,sans-serif;text-decoration:none;padding:6px 12px;border-radius:999px;color:var(--mute);white-space:nowrap}
 .tab:hover{color:var(--ink);background:var(--wash)}
 .tab[aria-current=page]{background:var(--ink);color:var(--bg)}
-.find{margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font:14px system-ui,sans-serif;min-width:230px}
+.sbox{margin-left:auto;position:relative}
+.find{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font:14px system-ui,sans-serif;width:320px;max-width:100%}
+.find:focus{outline:2px solid var(--hl);outline-offset:1px}
+.res{position:absolute;right:0;top:calc(100% + 6px);width:min(440px,92vw);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:9}
+.res a{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;text-decoration:none;font:14px system-ui,sans-serif}
+.res a.on,.res a:hover{background:var(--hlwash)}
+.res a span{font:600 10.5px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.res a small{display:block;color:var(--mute);font-size:12.5px}
+.res .none{padding:10px;color:var(--mute);font:14px system-ui,sans-serif}
+.ppl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ppl li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.ppl b{display:block;font-size:17px}.ppl small{font:13px system-ui,sans-serif;color:var(--mute)}.ppl span{display:block;margin-top:3px}
+.essay{max-width:720px}.essay p{font-size:18px;margin:0 0 16px}.essay h2{margin-top:34px}
+.essay .anchor{font-size:21px;font-weight:600}
+.essay ul{padding-left:20px}.essay li{font-size:17px;margin-bottom:8px}
+.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.meter{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:10px 0 6px;max-width:520px}.meter i{display:block;height:100%}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--panel)}
 main{max-width:1120px;margin:0 auto;padding:26px 20px 70px}
 .crumb{font:13px system-ui,sans-serif;color:var(--mute);margin-bottom:8px}
 .crumb a{text-decoration:none;border-bottom:1px dotted var(--mute)}
@@ -108,7 +127,7 @@ ul.clean li{padding:8px 0;border-top:1px solid var(--line)}
 ul.clean li:first-child{border-top:0}
 @media (max-width:760px){
   .pair{grid-template-columns:1fr}.link{flex-direction:row;flex-wrap:wrap;padding:10px 14px}.link .arrow{transform:rotate(90deg)}
-  .two{grid-template-columns:1fr}.kca{grid-template-columns:1fr;gap:8px}.rowl{grid-template-columns:1fr}.find{min-width:0;flex:1 1 100%;margin-left:0}
+  .two{grid-template-columns:1fr}.kca{grid-template-columns:1fr;gap:8px}.rowl{grid-template-columns:1fr}.sbox{flex:1 1 100%;margin-left:0}.find{width:100%}.res{left:0;right:auto}
   nav.top .in{padding:8px 12px}main{padding:18px 14px 60px}.tab{padding:6px 9px}
 }
 </style>
@@ -117,18 +136,20 @@ ul.clean li:first-child{border-top:0}
 <nav class="top"><div class="in ui">
   <a class="brand" href="../">Vaṭa <span>Vṛkṣa</span></a>
   <a class="tab" href="../">Tree</a>
+  <a class="tab" data-tab="case" href="#/case">The case</a>
   <a class="tab" data-tab="schools" href="#/schools">Schools</a>
   <a class="tab" data-tab="passages" href="#/passages">Vedic passages</a>
   <a class="tab" data-tab="ideas" href="#/ideas">Ideas</a>
   <a class="tab" data-tab="method" href="#/method">Method</a>
-  <input class="find" id="find" list="everything" placeholder="Find a school or passage…" aria-label="Find a school or passage">
-  <datalist id="everything"></datalist>
+  <div class="sbox"><input class="find" id="find" type="search" autocomplete="off" placeholder="Search schools, people, passages, ideas…  ( / )" aria-label="Search"><div class="res" id="res" hidden></div></div>
 </div></nav>
 <main id="app"></main>
 <script src="../data.js"></script>
 <script src="../shadows.js"></script>
 <script src="../proofs.js"></script>
 <script src="../lineage.js"></script>
+<script src="../verified.js"></script>
+<script src="../people.js"></script>
 <script>
 const app=document.getElementById("app");
 const h=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -144,11 +165,13 @@ const own=s=>ALL.filter(x=>x.s===s);
 const inherited=s=>{const out=[];for(let p=byId[s.parent];p;p=byId[p.parent])out.push(...own(p));return out};
 const PASS={};ALL.filter(x=>x.layer).forEach(x=>{const k=slug(x.loc);(PASS[k]=PASS[k]||{loc:x.loc,layer:x.layer,sa:x.sa,items:[]}).items.push(x);if(x.sa&&!PASS[k].sa)PASS[k].sa=x.sa});
 const src=loc=>SRC.find(r=>r[0].test(loc));
-const verified=loc=>IN_DB.some(v=>loc.includes(v));
+const NVER=[0,0];
 const tiePill=s=>`<span class="pill"><i style="background:${TIES[s.tie].color}"></i>${TIES[s.tie].name}</span>`;
 const badge=k=>`<span class="badge b${k}">${STRENGTH[k]}</span>`;
 const locHtml=loc=>{const r=src(loc);return r?`<a href="${r[2]}" target="_blank" rel="noopener" title="Open the source text: ${h(r[1])}">${h(loc)} ↗</a>`:h(loc)};
-const vbadge=loc=>verified(loc)?`<span class="badge ok" title="Checked against the source in the research database">checked in database</span>`:`<span class="badge todo" title="A standard citation, not yet checked into the research database">citation to verify</span>`;
+const vbadge=loc=>{const v=verOf(loc);return v?`<span class="badge ok" title="${h(VSRC[v][1])}">✓ ${VSRC[v][0]}</span>`:`<span class="badge todo" title="A standard citation given from memory. I have not yet found it in a source text.">citation to verify</span>`};
+ALL.forEach(x=>{if(x.layer){NVER[verOf(x.loc)?0:1]++;if(x.sloc)NVER[verOf(x.sloc)?0:1]++}});
+const people=s=>PEOPLE[s.id]||[];
 
 function proofCard(x,n,opts={}){
   const s=x.s,c=TIES[s.tie].color;
@@ -188,6 +211,43 @@ const dots=list=>`<div class="dots">${list.map(x=>`<i class="s${x.k}" title="${h
 const schoolCard=s=>`<a class="card" style="--c:${TIES[s.tie].color}" href="#/school/${s.id}"><b>${h(full(s))}</b><small>${h(s.era)}</small><small style="display:block;margin-top:4px">${steps(s)?`grows from ${h(from(s))}`:`own soil: ${h(s.soil||"")}`}</small>${dots(own(s))}</a>`;
 
 const V={
+case(){
+  const n=k=>ALL.filter(x=>x.k===k).length,tr=schools.filter(s=>TRK.includes(s.parent)).length,gr=schools.filter(s=>byId[s.parent]).length;
+  document.title="The case · Vaṭa Vṛkṣa";
+  const card=(href,b,sm)=>`<a class="card" href="${href}"><b>${b}</b><small>${sm}</small></a>`;
+  return `<div class="essay"><div class="k">The case</div><h1>The Veda is the root</h1>
+  <p class="lede" style="margin-bottom:22px">I do not think Indian philosophy is forty-four threads lying side by side. I think it is one tree. Here is the claim, the evidence I have for it, and the places where I think the evidence runs out.</p>
+  <h2>The claim</h2>
+  <p>The hymns ask the questions. The Brāhmaṇas turn them into the rite. The Āraṇyakas take the rite inward. The Upaniṣads ask who it is that knows. These are the four layers of the trunk.</p>
+  <p>Every school after that starts from one of those layers, or from a school that did. ${tr} leave the trunk directly. ${gr} grow from another school, some of them five schools out. Three stand on other soil, and I draw them there.</p>
+  <p class="anchor">One leads to another. That is how a tree grows.</p>
+  <h2>What I count as evidence</h2>
+  <p>I do not go looking for the word. A school may never say <i>karma</i> or <i>ātman</i> the way the Veda says it. I look for the idea.</p>
+  <p>Two birds sit on one tree. One eats the fruit. The other watches and does not eat. That is <a href="#/passage/rv-1-164-20">Ṛgveda 1.164.20</a>. The Sāṃkhya Kārikā defines its puruṣa as a witness who sees and does not act. The word puruṣa in that sense is not in the hymn. The idea is.</p>
+  <p>I traced ${ALL.length} doctrines this way. For ${n(3)} the idea is stated in the Vedic text. For ${n(2)} half of it is there, or its form. ${n(1)} are resemblances and I call them that. For ${n(0)} I found nothing, and they stay on the page.</p>
+  <div class="meter"><i style="flex:${n(3)};background:var(--hl)"></i><i style="flex:${n(2)};background:var(--hl);opacity:.55"></i><i style="flex:${n(1)};background:var(--hl);opacity:.28"></i><i style="flex:${n(0)};background:var(--line)"></i></div>
+  <p class="sub ui" style="font-size:13px">${n(3)} clear · ${n(2)} partial · ${n(1)} faint · ${n(0)} none found</p>
+  <p>For each one I put the Vedic passage beside the school's own text and say what kind of link it is. ${NVER[0]} of those ${NVER[0]+NVER[1]} citations I have found in a source text, at the verse cited. The rest are marked as still to check. <a href="#/method">The method page</a> says exactly what I checked against.</p>
+  <h2>The schools that said no</h2>
+  <p>The Buddha, Mahāvīra and the Cārvākas reject the authority of the Veda. I draw them on the tree anyway, with a broken line.</p>
+  <p>A teacher who says <i>anattā</i> is answering someone who said <i>ātman</i>. The Buddha's 'this is not my self' runs the same negation Yājñavalkya runs at <a href="#/passage/bu-3-9-26">BU 3.9.26</a>, through every part of a person, and stops without affirming what Yājñavalkya affirms. The view that the body is the self is in the Chāndogya, in Virocana's mouth, before any Cārvāka sūtra. Bhagavatpāda reports the Lokāyata position on the first pages of his Brahma Sūtra Bhāṣya and answers it.</p>
+  <p>The dissent is inside the conversation. That does not make the Buddha a Vedāntin. It makes him a branch.</p>
+  <h2>Where I differ from darshanamap</h2>
+  <p><a href="https://darshanamap.com/">darshanamap.com</a> draws these same 44 schools along a timeline. It hangs nine of them from its Veda thread. It leaves sixteen with no parent at all.</p>
+  <p>Take away the Veda thread and the three on other soil, and twelve are left: Early Buddhism, the Jainas, Cārvāka, Ājīvika, Ajñāna, Nyāya, Vaiśeṣika, Pāśupata, Śaiva Siddhānta, Kaumāram, Bhakti and the Reformers. I think every one of the twelve has a parent, and each school page shows which layer of the trunk it left from and what it kept.</p>
+  <p>darshanamap is the better map of people and dates. It has 282 thinkers and events and who answered whom. Go there for that. Come here for what grew from what.</p>
+  <h2>Where my case is weak</h2>
+  <ul><li><b>Late Upaniṣads.</b> Kaṭha, Śvetāśvatara and Muṇḍaka are usually dated after the Buddha. A shadow in one of them shows the idea in the Vedic stream. It does not show it was there first. Those proofs are flagged.</li>
+  <li><b>Rebirth.</b> At ChU 5.3.7 a king tells a brahmin that this teaching 'has never before reached brahmins'. The Veda itself places the doctrine outside priestly circles.</li>
+  <li><b>Non-harm.</b> The Vedic root of ahiṃsā is thin and carries an exception for sacrifice. This idea may have flowed from the śramaṇas into the Vedic stream.</li>
+  <li><b>Ājīvika and Ajñāna.</b> No text of theirs survives. I keep them on the tree because they shared the debate. I cannot show more.</li>
+  <li><b>The Jainas</b> hold their teaching to be eternal and independent of the Veda. I show shared ideas. I do not show borrowing.</li>
+  <li><b>The steps.</b> The kept, changed and added lines are my summaries. They are not yet tied to quoted passages the way the direct proofs are.</li></ul>
+  <p>A shadow shows that the idea was present. It does not settle who had it first. I hold the thesis, and I have marked where it is not yet proved.</p>
+  <p class="anchor">One root. The rest is growth.</p>
+  <h2>Where to go next</h2></div>
+  <div class="next">${card("../","The tree","All 44 schools on one banyan. Tap a school and its path lights up.")}${card("#/school/sankhya","Sāṃkhya","A clean first example: three doctrines, each set beside its Vedic passage.")}${card("#/school/thera","Early Buddhism","The hardest case, and the one I spent longest on.")}${card("#/school/yogacara","Yogācāra","Eight steps from the hymns. A path with no shortcut.")}${card("#/passage/rv-10-129-1","RV 10.129","The hymn of creation and the schools that reach it.")}${card("#/idea/karma","karma","One idea from ritual act to moral law to fine matter.")}</div>`;
+},
 schools(){
   const n=k=>ALL.filter(x=>x.k===k).length;
   return `<div class="k">The proof</div><h1>How each school grows from the root</h1>
@@ -211,11 +271,12 @@ school(id){
   :(steps(s)?`<div class="box" style="margin-top:22px">I traced nothing in this school's own texts straight to the Veda. It does not need that. It reaches the root through ${h(from(s))}, as the path above shows.</div>`:"")}
   ${mine.length>found.length?`<h2>New growth at this step</h2><p class="sub" style="margin-bottom:14px">Doctrines for which I found no Vedic shadow. A branch is allowed new leaves.</p>${mine.filter(x=>!x.k).map((x,i)=>proofCard(x,i+1)).join("")}`:""}
   ${inh.filter(x=>x.layer).length?`<h2>Carried up from below</h2><p class="sub" style="margin-bottom:12px">What the steps beneath it already stand on.</p>${inh.filter(x=>x.layer).map(x=>`<a class="rowl" href="#/school/${x.s.id}"><span class="l">${h(x.loc)}</span><span>${h(x.d)} <small>· via ${h(x.s.name)}</small></span>${badge(x.k)}</a>`).join("")}`:""}
+  ${people(s).length?`<h2>People and texts</h2><p class="sub" style="margin-bottom:12px">Who carried this school, and in which works. Dates are the standard ones and many are approximate.</p><ul class="ppl">${people(s).map(p=>`<li><b>${h(p[0])}</b><small>${h(p[1])}</small><span>${h(p[2])}</span></li>`).join("")}</ul>`:""}
   <h2>The wider case</h2>
   <div class="box"><span class="k">Where it names the Veda</span><p style="margin:6px 0 0">${h(s.anchor)}</p></div>
   <div class="box against"><span class="k">Against the tie</span><p style="margin:6px 0 0">${h(s.caveat)}</p></div>
   ${kids.length?`<h2>What grows from here</h2>${kids.map(k=>`<a class="rowl" href="#/school/${k.id}"><span class="l">${h(k.name)}</span><span>${h((STEP[k.id]||["",""])[1])}</span>${tiePill(k)}</a>`).join("")}`:""}
-  <div class="pn ui">${prev?`<a href="#/school/${prev.id}"><small>← Previous</small>${h(prev.name)}</a>`:"<span></span>"}${next?`<a href="#/school/${next.id}" style="text-align:right"><small>Next →</small>${h(next.name)}</a>`:"<span></span>"}</div>`;
+  <p class="sub ui" style="margin-top:26px;font-size:13px">Keys: <kbd>←</kbd> <kbd>→</kbd> previous and next school · <kbd>/</kbd> search</p><div class="pn ui">${prev?`<a href="#/school/${prev.id}"><small>← Previous</small>${h(prev.name)}</a>`:"<span></span>"}${next?`<a href="#/school/${next.id}" style="text-align:right"><small>Next →</small>${h(next.name)}</a>`:"<span></span>"}</div>`;
 },
 passages(){
   return `<div class="k">From the root outward</div><h1>Vedic passages and the schools they shadow</h1>
@@ -238,7 +299,7 @@ ideas(){
 idea(id){
   const c=CONCEPTS.find(x=>x.id===id);if(!c)return V.ideas();
   const sh=CONCEPT_SHADOWS[c.id]||[];
-  const root=(r,ver)=>`<li><b class="ui" style="font-size:14px">${locHtml(r[0])}</b> ${ver?`<span class="badge ok">checked in database</span>`:""}${r[1]?`<br><i lang="sa" style="font-size:18px">${h(r[1])}</i>`:""}<br>${h(r[2])}</li>`;
+  const root=(r,ver)=>`<li><b class="ui" style="font-size:14px">${locHtml(r[0])}</b> ${vbadge(r[0])}${r[1]?`<br><i lang="sa" style="font-size:18px">${h(r[1])}</i>`:""}<br>${h(r[2])}</li>`;
   return `<div class="crumb ui"><a href="#/ideas">Ideas</a></div><h1><i>${c.name}</i> <span style="color:var(--mute);font-weight:400">${c.dev}</span></h1><p class="sub">${c.q}</p>
   <div class="two" style="margin-top:20px">${sh.length?`<div class="box"><span class="k">The idea, before the word</span><ul class="clean">${sh.map(r=>root(r)).join("")}</ul></div>`:""}
   <div class="box"><span class="k">The word in the trunk</span><ul class="clean">${c.roots.map(r=>root(r,r[3])).join("")}</ul></div></div>
@@ -260,27 +321,52 @@ method(){
   <div class="rowl" style="grid-template-columns:110px 1fr">${badge(1)}<span>A resemblance only.</span></div>
   <div class="rowl" style="grid-template-columns:110px 1fr">${badge(0)}<span>Looked for and not found. These stay on the page.</span></div>
   <h2>What is not yet done</h2>
-  <div class="box against"><ul class="clean"><li><b>The steps.</b> The kept, changed and added lines are my paraphrase of standard accounts. I have not yet tied them to quoted passages the way the direct proofs are.</li><li><b>Verification.</b> Only passages marked <span class="badge ok">checked in database</span> are checked against a source edition in my research database. The rest are standard citations that still wait for that check. Do not quote from this page before you check the source.</li><li><b>Dating.</b> A shadow shows the idea was present. It does not show who had it first. Kaṭha, Śvetāśvatara and Muṇḍaka are usually dated after the Buddha; proofs resting on them are flagged.</li><li><b>Borrowing.</b> A shared idea does not say who took it from whom. Where scholars argue the other direction, I say so on the school's page under 'Against the tie'.</li><li><b>Translations.</b> The English is my plain paraphrase. It is no published translation.</li></ul></div>
+  <div class="box against"><ul class="clean"><li><b>The steps.</b> The kept, changed and added lines are my paraphrase of standard accounts. I have not yet tied them to quoted passages the way the direct proofs are.</li><li><b>Verification.</b> Of the ${NVER[0]+NVER[1]} citations in the direct proofs, I have found ${NVER[0]} in a source text: the wording, at the verse cited. They carry a green <span class="badge ok">✓</span>. The other ${NVER[1]} are standard citations from memory and are marked <span class="badge todo">citation to verify</span>. Do not quote one of those before you check the source.</li><li><b>What I checked against.</b> The GRETIL e-texts of the Ṛgveda (Aufrecht), the Atharvaveda (Śaunaka), the Śatapatha Brāhmaṇa, the Bṛhadāraṇyaka, Kaṭha, Śvetāśvatara, Taittirīya and Īśā Upaniṣads, the sūtras of the schools, and the Brahma Sūtra Bhāṣya of Bhagavatpāda; and the SuttaCentral Pali texts. Where I had no e-text of a work but Bhagavatpāda quotes the line with its reference, I say so on the badge. I had no text for the Taittirīya Saṃhitā and Āraṇyaka, the Vājasaneyi Saṃhitā, Chāndogya 4–8, or the Jaina, Tamil and Punjabi sources.</li><li><b>What the check changed.</b> Three locators were wrong and are corrected: 're-death' is at ŚB 10.5.1.4, the newborn argument is Nyāya Sūtra 3.1.18, and the renouncers' line is first at BU 3.5.1. Two Cārvāka quotations that I had from a fourteenth-century summary now come from Bhagavatpāda's own report of the school.</li><li><b>Dating.</b> A shadow shows the idea was present. It does not show who had it first. Kaṭha, Śvetāśvatara and Muṇḍaka are usually dated after the Buddha; proofs resting on them are flagged.</li><li><b>Borrowing.</b> A shared idea does not say who took it from whom. Where scholars argue the other direction, I say so on the school's page under 'Against the tie'.</li><li><b>Translations.</b> The English is my plain paraphrase. It is no published translation.</li></ul></div>
   <p class="sub">School list and dates after <a href="https://darshanamap.com/">darshanamap.com</a>.</p>`;
 }
 };
 function route(){
   const [,view="schools",arg]=location.hash.split("/");
   document.title="The proof · Vaṭa Vṛkṣa";
-  const map={schools:"schools",school:"schools",passages:"passages",passage:"passages",ideas:"ideas",idea:"ideas",method:"method"};
+  const map={case:"case",schools:"schools",school:"schools",passages:"passages",passage:"passages",ideas:"ideas",idea:"ideas",method:"method"};
   app.innerHTML=(V[view]||V.schools)(arg);
   document.querySelectorAll(".tab[data-tab]").forEach(t=>{t.removeAttribute("aria-current");if(t.dataset.tab===(map[view]||"schools"))t.setAttribute("aria-current","page")});
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
 // search
-const dl=document.getElementById("everything"),INDEX=[];
-schools.forEach(s=>INDEX.push([full(s),"#/school/"+s.id]));Object.entries(PASS).forEach(([k,p])=>INDEX.push([p.loc,"#/passage/"+k]));CONCEPTS.forEach(c=>INDEX.push([c.name,"#/idea/"+c.id]));
-dl.innerHTML=INDEX.map(r=>`<option value="${h(r[0])}">`).join("");
+const INDEX=[];
+schools.forEach(s=>INDEX.push(["School",full(s),"#/school/"+s.id,s.era,s.name]));
+schools.forEach(s=>people(s).forEach(p=>INDEX.push(["Person",p[0],"#/school/"+s.id,s.name+" · "+p[1],p[2]])));
+Object.entries(PASS).forEach(([k,p])=>INDEX.push(["Passage",p.loc,"#/passage/"+k,p.sa||"",p.items.map(x=>x.d).join(" ")]));
+CONCEPTS.forEach(c=>INDEX.push(["Idea",c.name,"#/idea/"+c.id,c.q,c.dev]));
+ALL.forEach(x=>INDEX.push(["Doctrine",x.d,"#/school/"+x.s.id,x.s.name+(x.loc?" · "+x.loc:""),x.gloss]));
+[["The case","#/case"],["Method","#/method"],["All schools","#/schools"],["All Vedic passages","#/passages"],["All ideas","#/ideas"]].forEach(r=>INDEX.push(["Page",r[0],r[1],"",""]));
 const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const find=document.getElementById("find");
-const go=()=>{const q=fold(find.value.trim());if(!q)return;const hit=INDEX.find(r=>fold(r[0])===q)||INDEX.find(r=>fold(r[0]).includes(q));if(hit){location.hash=hit[1];find.value="";find.blur()}};
-find.addEventListener("change",go);find.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+INDEX.forEach(r=>{r[5]=fold(r[1]);r[6]=fold(r[3]+" "+r[4])});
+const find=document.getElementById("find"),res=document.getElementById("res");let cur=0,hits=[];
+function search(){
+  const q=fold(find.value.trim());if(!q){res.hidden=true;return}
+  const a=INDEX.filter(r=>r[5].startsWith(q)),b=INDEX.filter(r=>!r[5].startsWith(q)&&r[5].includes(q)),c=INDEX.filter(r=>!r[5].includes(q)&&r[6].includes(q));
+  hits=a.concat(b,c).slice(0,12);cur=0;
+  res.innerHTML=hits.length?hits.map((r,i)=>`<a href="${r[2]}" class="${i?"":"on"}"><span>${r[0]}</span><div>${h(r[1])}${r[3]?`<small>${h(r[3])}</small>`:""}</div></a>`).join(""):`<div class="none">Nothing found for “${h(find.value)}”.</div>`;
+  res.hidden=false;
+}
+const closeRes=()=>{res.hidden=true;find.value="";find.blur()};
+find.addEventListener("input",search);find.addEventListener("focus",search);
+find.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeRes();return}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!hits.length)return;cur=(cur+(e.key==="ArrowDown"?1:hits.length-1))%hits.length;[...res.children].forEach((n,i)=>n.classList.toggle("on",i===cur));res.children[cur].scrollIntoView({block:"nearest"})}
+  if(e.key==="Enter"&&hits[cur]){location.hash=hits[cur][2];closeRes()}
+});
+res.addEventListener("click",()=>setTimeout(closeRes,0));
+document.addEventListener("click",e=>{if(!e.target.closest(".sbox"))res.hidden=true});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==="/"){e.preventDefault();find.focus();return}
+  const [,view,arg]=location.hash.split("/");
+  if(view==="school"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){const i=schools.findIndex(s=>s.id===arg),t=schools[i+(e.key==="ArrowLeft"?-1:1)];if(t)location.hash="#/school/"+t.id}
+});
 route();
 </script>
 </body>
