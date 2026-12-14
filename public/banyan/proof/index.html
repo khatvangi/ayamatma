@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The proof — Vaṭa Vṛkṣa</title>
+<meta name="description" content="For each school of Indian philosophy: the Vedic passage, the school's own text, and how the two connect.">
+<style>
+:root{
+  --bg:#f6f1e4;--panel:#fffaf0;--ink:#2b2318;--mute:#6f6453;--line:#d9cfba;--wash:#efe7d3;
+  --bark:#6b4a2b;--tA:#2f6b3a;--tB:#7d9a2b;--tC:#c0851a;--tD:#b3452d;--tE:#6f7480;--hl:#1d4f91;--hlwash:#e4ecf7;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17140f;--panel:#201c15;--ink:#efe6d2;--mute:#a79b85;--line:#3a3327;--wash:#272219;
+  --bark:#b08556;--tA:#5fae6d;--tB:#a9c653;--tC:#e0a63c;--tD:#e0735a;--tE:#9aa0ad;--hl:#7fb2f0;--hlwash:#1c2636;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand{font-weight:600;text-decoration:none;margin-right:10px;white-space:nowrap}
+.brand span{color:var(--tA);font-style:italic}
+.tab{font:600 14px system-ui,sans-serif;text-decoration:none;padding:6px 12px;border-radius:999px;color:var(--mute);white-space:nowrap}
+.tab:hover{color:var(--ink);background:var(--wash)}
+.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.find{margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font:14px system-ui,sans-serif;min-width:230px}
+main{max-width:1120px;margin:0 auto;padding:26px 20px 70px}
+.crumb{font:13px system-ui,sans-serif;color:var(--mute);margin-bottom:8px}
+.crumb a{text-decoration:none;border-bottom:1px dotted var(--mute)}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 6px;font-weight:600}
+h2{font-size:22px;margin:38px 0 12px}
+.sub{color:var(--mute);margin:0 0 4px}
+.lede{font-size:18px;max-width:760px;margin:12px 0 0}
+.k{font:600 11.5px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:7px;font:600 13px system-ui,sans-serif;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);text-decoration:none}
+.pill i{width:10px;height:10px;border-radius:50%}
+.badge{font:600 11px system-ui,sans-serif;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.b3{background:var(--hl);color:#fff}.b2{border:1px solid var(--hl);color:var(--hl)}.b1,.b0{border:1px dashed var(--mute);color:var(--mute)}
+.late{border:1px solid var(--tD);color:var(--tD)}.ok{background:var(--tA);color:#fff}.todo{border:1px solid var(--line);color:var(--mute)}
+/* proof card */
+.proof{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 22px;overflow:hidden}
+.proof>header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+.proof>header h3{font-size:19px;margin:0;flex:1 1 260px}
+.proof>header .n{font:600 13px system-ui,sans-serif;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 132px 1fr}
+.side{padding:18px 20px}
+.side.veda{border-top:4px solid var(--bark)}
+.side.school{border-top:4px solid var(--c,var(--tE))}
+.side .loc{font:600 15px system-ui,sans-serif;display:block;margin:6px 0 2px}
+.side .loc a{text-decoration:none;border-bottom:1px dotted var(--mute)}
+.side .sa{font-style:italic;font-size:19px;line-height:1.45;display:block;margin:8px 0;overflow-wrap:anywhere}
+.side .en{display:block}
+.side .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.side .src{font:13px system-ui,sans-serif;color:var(--mute)}
+.link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--hlwash);padding:14px 8px;text-align:center}
+.link .arrow{font-size:26px;color:var(--hl);line-height:1}
+.link .kind{font:700 13px system-ui,sans-serif;color:var(--hl)}
+.link small{font:12px/1.3 system-ui,sans-serif;color:var(--mute)}
+.why{padding:16px 20px;border-top:1px solid var(--line);background:var(--wash)}
+.why p{margin:4px 0 0;max-width:820px}
+.why .warn{color:var(--tD);margin-top:8px}
+.none{padding:16px 20px;color:var(--mute)}
+/* lists */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:10px;padding:12px 14px}
+.card:hover,.rowl:hover{border-color:var(--hl)}
+.card b{display:block;font-size:17px;line-height:1.25}
+.card small{color:var(--mute);font:13px system-ui,sans-serif}
+.dots{display:flex;gap:4px;margin-top:8px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--hl)}
+.dots i.s2{opacity:.55}.dots i.s1{opacity:.25}.dots i.s0{background:transparent;border:1px solid var(--mute)}
+.dots span{font:12px system-ui,sans-serif;color:var(--mute);margin-left:4px}
+.rowl{display:grid;grid-template-columns:170px 1fr auto;gap:14px;align-items:baseline;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:8px}
+.rowl .l{font:600 14px system-ui,sans-serif}
+.rowl i.sa{color:var(--mute)}
+.rowl small{font:13px system-ui,sans-serif;color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.box.against{border-left:4px solid var(--tD)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:34px}
+.pn a{text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;max-width:48%}
+.pn small{display:block;font:12px system-ui,sans-serif;color:var(--mute)}
+.stat{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0 6px}
+.stat div b{display:block;font-size:30px;line-height:1}
+.stat div span{font:13px system-ui,sans-serif;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:8px 0;border-top:1px solid var(--line)}
+ul.clean li:first-child{border-top:0}
+@media (max-width:760px){
+  .pair{grid-template-columns:1fr}.link{flex-direction:row;flex-wrap:wrap;padding:10px 14px}.link .arrow{transform:rotate(90deg)}
+  .two{grid-template-columns:1fr}.rowl{grid-template-columns:1fr}.find{min-width:0;flex:1 1 100%;margin-left:0}
+  nav.top .in{padding:8px 12px}main{padding:18px 14px 60px}.tab{padding:6px 9px}
+}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in ui">
+  <a class="brand" href="../">Vaṭa <span>Vṛkṣa</span></a>
+  <a class="tab" href="../">Tree</a>
+  <a class="tab" data-tab="schools" href="#/schools">Schools</a>
+  <a class="tab" data-tab="passages" href="#/passages">Vedic passages</a>
+  <a class="tab" data-tab="ideas" href="#/ideas">Ideas</a>
+  <a class="tab" data-tab="method" href="#/method">Method</a>
+  <input class="find" id="find" list="everything" placeholder="Find a school or passage…" aria-label="Find a school or passage">
+  <datalist id="everything"></datalist>
+</div></nav>
+<main id="app"></main>
+<script src="../data.js"></script>
+<script src="../shadows.js"></script>
+<script src="../proofs.js"></script>
+<script>
+const app=document.getElementById("app");
+const h=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const schools=S.map(r=>({id:r[0],name:r[1],parent:r[4],tie:r[5],era:r[6],anchor:r[7],adds:r[8],caveat:r[9],...(r[11]||{})}));
+const byId=Object.fromEntries(schools.map(s=>[s.id,s]));
+const full=s=>s.full||s.name;
+const LAYER=Object.fromEntries(STRATA.map(s=>[s.id,s]));
+const slug=l=>l.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase();
+// every shadow, joined with its proof
+const ALL=[];schools.forEach(s=>(SH[s.id]||[]).forEach((r,i)=>{const p=(PR[s.id]||[])[i];ALL.push({s,i,d:r[0],layer:r[1],loc:r[2],sa:r[3],gloss:r[4],k:r[5],late:r[6],
+  kind:p&&p[0],sloc:p&&p[1],ssa:p&&p[2],sen:p&&p[3],why:p&&p[4]})}));
+const own=s=>ALL.filter(x=>x.s===s);
+const inherited=s=>{const out=[];for(let p=byId[s.parent];p;p=byId[p.parent])out.push(...own(p));return out};
+const PASS={};ALL.filter(x=>x.layer).forEach(x=>{const k=slug(x.loc);(PASS[k]=PASS[k]||{loc:x.loc,layer:x.layer,sa:x.sa,items:[]}).items.push(x);if(x.sa&&!PASS[k].sa)PASS[k].sa=x.sa});
+const src=loc=>SRC.find(r=>r[0].test(loc));
+const verified=loc=>IN_DB.some(v=>loc.includes(v));
+const tiePill=s=>`<span class="pill"><i style="background:${TIES[s.tie].color}"></i>${TIES[s.tie].name}</span>`;
+const badge=k=>`<span class="badge b${k}">${STRENGTH[k]}</span>`;
+const locHtml=loc=>{const r=src(loc);return r?`<a href="${r[2]}" target="_blank" rel="noopener" title="Open the source text: ${h(r[1])}">${h(loc)} ↗</a>`:h(loc)};
+const vbadge=loc=>verified(loc)?`<span class="badge ok" title="Checked against the source in the research database">checked in database</span>`:`<span class="badge todo" title="A standard citation, not yet checked into the research database">citation to verify</span>`;
+
+function proofCard(x,n,opts={}){
+  const s=x.s,c=TIES[s.tie].color;
+  if(!x.layer)return `<article class="proof"><header><span class="n">${n}</span><h3>${h(x.d)}</h3>${badge(0)}</header><div class="none">${h(x.gloss)}</div></article>`;
+  const K=KINDS[x.kind]||["Link",""];
+  return `<article class="proof" id="p-${s.id}-${x.i}">
+  <header><span class="n">${n}</span><h3>${h(x.d)}</h3>${badge(x.k)}${x.late?`<span class="badge late">late Upaniṣad</span>`:""}</header>
+  <div class="pair">
+    <div class="side veda"><span class="k">In the Veda · ${LAYER[x.layer].name}</span>
+      <span class="loc">${opts.noPassLink?locHtml(x.loc):`<a href="#/passage/${slug(x.loc)}">${h(x.loc)}</a>`}</span>
+      ${x.sa?`<span class="sa" lang="sa">${h(x.sa)}</span>`:""}<span class="en">${h(x.gloss)}</span>
+      <div class="meta">${vbadge(x.loc)}${src(x.loc)?`<a class="src" href="${src(x.loc)[2]}" target="_blank" rel="noopener">source text ↗</a>`:""}</div></div>
+    <div class="link"><span class="arrow">→</span><span class="kind">${K[0]}</span><small>${K[1]}</small></div>
+    <div class="side school" style="--c:${c}"><span class="k">In ${opts.noSchoolLink?h(s.name):`<a href="#/school/${s.id}">${h(s.name)}</a>`}</span>
+      <span class="loc">${locHtml(x.sloc)}</span>
+      ${x.ssa?`<span class="sa">${h(x.ssa)}</span>`:""}<span class="en">${h(x.sen)}</span>
+      <div class="meta">${vbadge(x.sloc)}${src(x.sloc)?`<a class="src" href="${src(x.sloc)[2]}" target="_blank" rel="noopener">source text ↗</a>`:""}</div></div>
+  </div>
+  <div class="why"><span class="k">Why this counts</span><p>${h(x.why)}</p>${x.late?`<p class="warn">The Upaniṣad cited is usually dated after the Buddha. It shows the idea in the Vedic stream, not that it was there first.</p>`:""}</div>
+</article>`;
+}
+const dots=list=>`<div class="dots">${list.map(x=>`<i class="s${x.k}" title="${h(x.d)}: ${STRENGTH[x.k]}"></i>`).join("")}<span>${list.filter(x=>x.k>0).length} shadow${list.filter(x=>x.k>0).length===1?"":"s"}</span></div>`;
+const schoolCard=s=>`<a class="card" style="--c:${TIES[s.tie].color}" href="#/school/${s.id}"><b>${h(full(s))}</b><small>${h(s.era)}</small>${dots(own(s))}</a>`;
+
+const V={
+schools(){
+  const n=k=>ALL.filter(x=>x.k===k).length;
+  return `<div class="k">The proof</div><h1>Where each school's ideas already stand in the Veda</h1>
+  <p class="lede">Pick a school. Each page sets the Vedic passage beside the school's own text and says how the two connect, how strong the link is, and what it does not show.</p>
+  <div class="stat ui"><div><b>${schools.length}</b><span>schools</span></div><div><b>${ALL.length}</b><span>doctrines traced</span></div><div><b>${n(3)}</b><span>clear</span></div><div><b>${n(2)}</b><span>partial</span></div><div><b>${n(1)}</b><span>faint</span></div><div><b>${n(0)}</b><span>none found</span></div></div>
+  ${["T","A","B","C","D","E"].map(t=>{const l=schools.filter(s=>s.tie===t);return `<h2><span class="pill" style="font-size:15px"><i style="background:${TIES[t].color}"></i>${TIES[t].name} · ${l.length}</span></h2><p class="sub" style="margin:-4px 0 12px">${TIES[t].blurb}</p><div class="grid">${l.map(schoolCard).join("")}</div>`}).join("")}`;
+},
+school(id){
+  const s=byId[id];if(!s)return V.schools();
+  const mine=own(s),inh=inherited(s),idx=schools.indexOf(s),prev=schools[idx-1],next=schools[idx+1];
+  const line=[];for(let p=s;p;p=byId[p.parent])line.unshift(p);
+  const st=LAYER[line[0].parent],kids=schools.filter(k=>k.parent===s.id),found=mine.filter(x=>x.k>0);
+  document.title=`${full(s)} — the proof — Vaṭa Vṛkṣa`;
+  return `<div class="crumb ui"><a href="#/schools">Schools</a> › ${st?`trunk: ${st.name} › `:`${h(s.soil||"other soil")} › `}${line.slice(0,-1).map(p=>`<a href="#/school/${p.id}">${h(p.name)}</a> › `).join("")}${h(s.name)}</div>
+  <h1>${h(full(s))}</h1><p class="sub ui">${h(s.era)}</p>
+  <div class="chips">${tiePill(s)}<a class="pill" href="../#${s.id}">See it on the tree</a></div>
+  <p class="lede">${found.length?`${found.length} of this school's doctrines ${found.length===1?"has":"have"} a shadow in the Vedic corpus${mine.length>found.length?`; for ${mine.length-found.length}, none was found`:""}.`:(inh.length?`No shadow of its own was found. It stands on the ${h(byId[s.parent].name)} limb, whose shadows are listed below.`:`No Vedic shadow was found for this school. Its root is elsewhere.`)}</p>
+  <h2>The proof</h2>
+  ${mine.map((x,i)=>proofCard(x,i+1,{noSchoolLink:1})).join("")}
+  ${inh.length?`<h2>Carried from the parent limb</h2><p class="sub" style="margin-bottom:12px">A sub-school inherits what its parent stands on.</p>${inh.filter(x=>x.layer).map(x=>`<a class="rowl" href="#/school/${x.s.id}"><span class="l">${h(x.loc)}</span><span>${h(x.d)} <small>· via ${h(x.s.name)}</small></span>${badge(x.k)}</a>`).join("")}`:""}
+  <h2>The wider case</h2>
+  <div class="two"><div class="box"><span class="k">Where it names the Veda</span><p style="margin:6px 0 0">${h(s.anchor)}</p></div>
+  <div class="box"><span class="k">What it added</span><p style="margin:6px 0 0">${h(s.adds)}</p></div></div>
+  <div class="box against"><span class="k">Against the tie</span><p style="margin:6px 0 0">${h(s.caveat)}</p></div>
+  ${kids.length?`<h2>Sub-schools</h2><div class="grid">${kids.map(schoolCard).join("")}</div>`:""}
+  <div class="pn ui">${prev?`<a href="#/school/${prev.id}"><small>← Previous</small>${h(prev.name)}</a>`:"<span></span>"}${next?`<a href="#/school/${next.id}" style="text-align:right"><small>Next →</small>${h(next.name)}</a>`:"<span></span>"}</div>`;
+},
+passages(){
+  return `<div class="k">From the root outward</div><h1>Vedic passages and the schools they shadow</h1>
+  <p class="lede">The same evidence, read from the trunk. Each passage lists every school whose doctrine it prefigures.</p>
+  ${STRATA.map(st=>{const l=Object.entries(PASS).filter(([k,p])=>p.layer===st.id);return `<h2>${st.name} <small class="ui" style="font-size:14px;color:var(--mute);font-weight:400">${st.era} · ${l.length} passage${l.length===1?"":"s"}</small></h2>${l.map(([k,p])=>`<a class="rowl" href="#/passage/${k}"><span class="l">${h(p.loc)}</span><span>${p.sa?`<i class="sa">${h(p.sa)}</i><br>`:""}<small>→ ${p.items.map(x=>h(x.s.name)).join(", ")}</small></span><span class="badge b2">${p.items.length}</span></a>`).join("")}`}).join("")}`;
+},
+passage(k){
+  const p=PASS[k];if(!p)return V.passages();
+  document.title=`${p.loc} — the proof — Vaṭa Vṛkṣa`;
+  return `<div class="crumb ui"><a href="#/passages">Vedic passages</a> › ${LAYER[p.layer].name}</div>
+  <h1>${h(p.loc)}</h1>${p.sa?`<p class="lede" lang="sa"><i>${h(p.sa)}</i></p>`:""}
+  <div class="chips"><span class="pill">${LAYER[p.layer].name} · ${LAYER[p.layer].era}</span>${src(p.loc)?`<a class="pill" href="${src(p.loc)[2]}" target="_blank" rel="noopener">Source text ↗</a>`:""}</div>
+  <h2>${p.items.length} school${p.items.length===1?"":"s"} in this passage's shadow</h2>
+  ${p.items.map((x,i)=>proofCard(x,i+1,{noPassLink:1})).join("")}`;
+},
+ideas(){
+  return `<div class="k">One idea at a time</div><h1>Follow an idea up the tree</h1><p class="lede">Thirteen ideas, each with its place in the trunk and what every branch did with it.</p>
+  <div class="grid" style="margin-top:22px">${CONCEPTS.map(c=>`<a class="card" href="#/idea/${c.id}"><b><i>${c.name}</i> <span style="font-weight:400;color:var(--mute)">${c.dev}</span></b><small>${c.q} · ${Object.keys(c.carry).length} branches</small></a>`).join("")}</div>`;
+},
+idea(id){
+  const c=CONCEPTS.find(x=>x.id===id);if(!c)return V.ideas();
+  const sh=CONCEPT_SHADOWS[c.id]||[];
+  const root=(r,ver)=>`<li><b class="ui" style="font-size:14px">${locHtml(r[0])}</b> ${ver?`<span class="badge ok">checked in database</span>`:""}${r[1]?`<br><i lang="sa" style="font-size:18px">${h(r[1])}</i>`:""}<br>${h(r[2])}</li>`;
+  return `<div class="crumb ui"><a href="#/ideas">Ideas</a></div><h1><i>${c.name}</i> <span style="color:var(--mute);font-weight:400">${c.dev}</span></h1><p class="sub">${c.q}</p>
+  <div class="two" style="margin-top:20px">${sh.length?`<div class="box"><span class="k">The idea, before the word</span><ul class="clean">${sh.map(r=>root(r)).join("")}</ul></div>`:""}
+  <div class="box"><span class="k">The word in the trunk</span><ul class="clean">${c.roots.map(r=>root(r,r[3])).join("")}</ul></div></div>
+  <div class="box against"><span class="k">Against the tie</span><p style="margin:6px 0 0">${h(c.caveat)}</p></div>
+  <h2>What each branch did with it</h2>${Object.entries(c.carry).map(([k,v])=>`<a class="rowl" href="#/school/${k}"><span class="l">${h(byId[k].name)}</span><span>${h(v)}</span>${tiePill(byId[k])}</a>`).join("")}
+  ${Object.keys(c.reject).length?`<h2>Refused by</h2>${Object.entries(c.reject).map(([k,v])=>`<a class="rowl" href="#/school/${k}"><span class="l">✕ ${h(byId[k].name)}</span><span>${h(v)}</span>${tiePill(byId[k])}</a>`).join("")}`:""}`;
+},
+method(){
+  return `<div class="k">Method</div><h1>How the proof is built, and what it does not show</h1>
+  <p class="lede">The claim on every page is narrow: this idea, or its outline, already stands in the Vedic corpus. Each proof gives both texts so you can check it.</p>
+  <h2>What a proof contains</h2>
+  <div class="box"><ul class="clean"><li><b>The Vedic passage.</b> Locator, the Sanskrit, a plain rendering, and the layer of the trunk it sits in.</li><li><b>The school's own text.</b> Locator, the original where it is short enough to quote, and a rendering.</li><li><b>The kind of link.</b> ${Object.values(KINDS).map(k=>`<i>${k[0]}</i>`).join(", ")}.</li><li><b>Why it counts.</b> The reasoning that joins the two, in a few sentences.</li></ul></div>
+  <h2>Kinds of link</h2>${Object.values(KINDS).map(k=>`<div class="rowl" style="grid-template-columns:150px 1fr"><span class="l">${k[0]}</span><span>${k[1]}</span></div>`).join("")}
+  <h2>Strength</h2>
+  <div class="rowl" style="grid-template-columns:110px 1fr">${badge(3)}<span>The idea is stated in the Vedic text.</span></div>
+  <div class="rowl" style="grid-template-columns:110px 1fr">${badge(2)}<span>Half the idea, or its form, is there.</span></div>
+  <div class="rowl" style="grid-template-columns:110px 1fr">${badge(1)}<span>A resemblance only.</span></div>
+  <div class="rowl" style="grid-template-columns:110px 1fr">${badge(0)}<span>Looked for and not found. These stay on the page.</span></div>
+  <h2>What is not yet done</h2>
+  <div class="box against"><ul class="clean"><li><b>Verification.</b> Only passages marked <span class="badge ok">checked in database</span> have been checked against a source edition in the research database. The rest are standard citations awaiting that check. Quote from the page only after checking the source.</li><li><b>Dating.</b> A shadow shows presence, not priority. Kaṭha, Śvetāśvatara and Muṇḍaka are usually dated after the Buddha; proofs resting on them are flagged.</li><li><b>Borrowing.</b> A shared idea does not say who took it from whom. Where scholars argue the other direction, the school's page says so under 'Against the tie'.</li><li><b>Translations.</b> The English is a plain paraphrase, not a published translation.</li></ul></div>
+  <p class="sub">School list and dates after <a href="https://darshanamap.com/">darshanamap.com</a>.</p>`;
+}
+};
+function route(){
+  const [,view="schools",arg]=location.hash.split("/");
+  document.title="The proof — Vaṭa Vṛkṣa";
+  const map={schools:"schools",school:"schools",passages:"passages",passage:"passages",ideas:"ideas",idea:"ideas",method:"method"};
+  app.innerHTML=(V[view]||V.schools)(arg);
+  document.querySelectorAll(".tab[data-tab]").forEach(t=>{t.removeAttribute("aria-current");if(t.dataset.tab===(map[view]||"schools"))t.setAttribute("aria-current","page")});
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+// search
+const dl=document.getElementById("everything"),INDEX=[];
+schools.forEach(s=>INDEX.push([full(s),"#/school/"+s.id]));Object.entries(PASS).forEach(([k,p])=>INDEX.push([p.loc,"#/passage/"+k]));CONCEPTS.forEach(c=>INDEX.push([c.name,"#/idea/"+c.id]));
+dl.innerHTML=INDEX.map(r=>`<option value="${h(r[0])}">`).join("");
+const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const find=document.getElementById("find");
+const go=()=>{const q=fold(find.value.trim());if(!q)return;const hit=INDEX.find(r=>fold(r[0])===q)||INDEX.find(r=>fold(r[0]).includes(q));if(hit){location.hash=hit[1];find.value="";find.blur()}};
+find.addEventListener("change",go);find.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+route();
+</script>
+</body>
+</html>

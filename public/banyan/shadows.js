@@ -64,7 +64,7 @@ jain: [
  ["Life in every plant and tree", "upa", "ChU 6.11.1", "jīvenātmanānuprabhūtaḥ … tiṣṭhati", "The tree stands 'pervaded by the living self (jīva)'; a branch the jīva leaves dries up.", 3],
  ["What you harm will harm you", "bra", "ŚB 11.6.1", "", "Bhṛgu's journey: in the other world he sees the animals and trees that men cut up here cutting up men.", 3],
  ["Austerity carries one beyond", "sam", "RV 10.154.2", "tapasā ye anādhṛṣyāḥ tapasā ye svar yayuḥ", "'Those who by tapas became unassailable, who by tapas went to heaven.'", 2],
- ["Truth has many sides", "sam", "RV 1.164.46", "ekaṃ sad viprā bahudhā vadanti", "One reality, spoken of in many ways.", 2]],
+ ["Truth has many sides", "sam", "RV 1.164.46", "ekaṃ sad viprā bahudhā vadanti", "One reality, spoken of in many ways.", 1]],
 digambara: [["The naked ascetic", "sam", "RV 10.136.2", "munayo vātaraśanāḥ", "'The munis, girdled with wind.' Jain tradition itself cites this verse.", 2]],
 thera: [
  ["Not-self", "upa", "BU 3.9.26", "sa eṣa neti nety ātmā", "The self is reached only by 'not this, not this'. The Buddha applies the same negation to everything and stops there.", 2],

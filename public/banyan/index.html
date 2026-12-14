@@ -40,7 +40,7 @@ h1 em{color:var(--tA);font-style:italic}
 main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;max-width:1500px;margin:0 auto;padding:10px 28px 30px;align-items:start}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
 svg{display:block;width:100%;min-width:900px;height:auto}
-aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:sticky;top:60px;max-height:calc(100vh - 72px);overflow:auto}
 aside h2{font-size:22px;margin:2px 0 2px;line-height:1.2}
 aside h3{font:600 11.5px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
 aside p{margin:0 0 8px}
@@ -88,6 +88,12 @@ svg.busy .sh:not(.hov):not(.on){opacity:.08}
 .shd{border-left:3px solid var(--hl);padding:2px 0 4px 12px;margin:0 0 12px}.shd b{display:block}.shd .sa{font-style:italic;display:block}.shd .note{display:block}.shd.s0{border-left-color:var(--line)}
 .toggle{border:1px solid var(--hl);color:var(--hl);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif}.toggle[aria-pressed=true]{background:var(--hl);color:#fff}
 .axis{font:13px system-ui,sans-serif;fill:var(--mute);letter-spacing:.08em}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1500px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand{font-weight:600;text-decoration:none;color:inherit;margin-right:10px}.brand span{color:var(--tA);font-style:italic}
+.tab{font:600 14px system-ui,sans-serif;text-decoration:none;padding:6px 12px;border-radius:999px;color:var(--mute);border:0;background:none}
+.tab:hover{color:var(--ink)}.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.cta{display:block;text-align:center;text-decoration:none;background:var(--hl);color:#fff;border-radius:10px;padding:10px 14px;font:600 14px system-ui,sans-serif;margin:12px 0 4px}
 .home{font:600 12px/1 system-ui,sans-serif;letter-spacing:.06em;color:var(--mute);text-decoration:none;float:right}
 .home:hover{color:var(--ink)}
 .find{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;font:14px system-ui,sans-serif;min-width:210px}
@@ -98,8 +104,16 @@ details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summ
 </style>
 </head>
 <body>
+<nav class="top"><div class="in">
+  <a class="brand" href="./">Vaṭa <span>Vṛkṣa</span></a>
+  <a class="tab" aria-current="page" href="./">Tree</a>
+  <a class="tab" href="proof/#/schools">Schools</a>
+  <a class="tab" href="proof/#/passages">Vedic passages</a>
+  <a class="tab" href="proof/#/ideas">Ideas</a>
+  <a class="tab" href="proof/#/method">Method</a>
+  <a class="tab" style="margin-left:auto" href="/">← ayamatma.com</a>
+</div></nav>
 <header>
-  <a class="home" href="/">← ayamatma.com</a>
   <div class="kicker">वटवृक्ष · Vaṭa Vṛkṣa</div>
   <h1>One root. <em>Many trunks.</em></h1>
   <p class="lede">The 44 schools of Indian philosophy, drawn from the root. <b>Do not look for the word. Look for the shadow:</b> the place in the Vedic corpus where a school's idea already stands. Tap a school to see its shadows.</p>
@@ -288,6 +302,7 @@ function select(id){
   const crumb=(st?[`<button class="clink" data-st="${st.id}">${st.name}</button>`]:[`<i>${h(s.soil||"other soil")}</i> `]).concat(path.slice(0,-1).map(p=>`<button class="clink" data-go="${p.id}">${h(p.name)}</button>`)).join("→ ");
   const words=CONCEPTS.map(c=>[c,conceptStatus(c,s)]).filter(x=>x[1]);
   panel.innerHTML=`<div class="note">${crumb}</div><h2>${h(s.full||s.name)}</h2><div class="era">${s.era}</div>${tieBadge(s.tie)}
+  <a class="cta" href="proof/#/school/${s.id}">Open the proof: both texts, side by side →</a>
   <h3>Shadows in the trunk</h3>${shadowsOf(s).map(x=>`<div class="shd s${x.k}"><b>${h(x.d)}${x.own?"":` <span class="note" style="font-weight:400">· from ${h(x.from.name)}</span>`}</b>${x.loc?`<span class="loc" style="font:600 13px system-ui,sans-serif">${h(x.loc)}</span>`:""}<span class="badge s${x.k}">${STRENGTH[x.k]}</span>${x.late?`<span class="badge late">late</span>`:""}${x.sa?`<span class="sa">${h(x.sa)}</span>`:""}<span class="note">${h(x.gloss)}</span></div>`).join("")||`<p class="note">None traced yet.</p>`}
   <h3>Where it names the Veda</h3><p>${h(s.anchor)}</p>
   <h3>What it added</h3><p>${h(s.adds)}</p>
@@ -305,6 +320,7 @@ function showConcept(){
   ${(CONCEPT_SHADOWS[c.id]||[]).length?`<h3>The idea, before the word</h3>`+CONCEPT_SHADOWS[c.id].map(r=>`<div class="root" style="border-color:var(--hl)"><span class="loc">${r[0]}</span><span class="badge todo">to verify</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join(""):""}
   <h3>The word in the trunk</h3>${c.roots.map(r=>`<div class="root"><span class="loc">${r[0]}</span><span class="badge ${r[3]?"ok":"todo"}">${r[3]?"in database":"to verify"}</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join("")}
   <h3>Against the tie</h3><p class="caveat">${h(c.caveat)}</p>
+  <a class="cta" href="proof/#/idea/${c.id}">Open this idea as a full page →</a>
   <h3>What each branch did with it</h3>${yes.map(([s,st])=>`<button class="row" data-go="${s.id}"><b>${h(s.name)}</b><small>${h(st.note)}</small></button>`).join("")}
   ${no.length?`<h3>Refused by</h3>`+no.map(([s,st])=>`<button class="row no" data-go="${s.id}"><b>✕ ${h(s.name)}</b><small>${h(st.note)}</small></button>`).join(""):""}`;
   wire();
@@ -321,6 +337,7 @@ function wire(){
   panel.scrollTop=0;if(narrow())panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 draw();showIntro();
+if(byId[location.hash.slice(1)])select(location.hash.slice(1));
 svg.addEventListener("pointerover",e=>{const n=e.target.closest(".nd");svg.querySelectorAll(".sh.hov").forEach(x=>x.classList.remove("hov"));svg.classList.toggle("busy",!!n);
   if(n)for(let p=byId[n.dataset.id];p;p=byId[p.parent])svg.querySelectorAll(`.sh[data-sh="${p.id}"]`).forEach(x=>x.classList.add("hov"))});
 svg.addEventListener("pointerleave",()=>{svg.classList.remove("busy");svg.querySelectorAll(".sh.hov").forEach(x=>x.classList.remove("hov"))});
