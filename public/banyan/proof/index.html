@@ -140,6 +140,7 @@ ul.clean li:first-child{border-top:0}
   <a class="tab" data-tab="schools" href="#/schools">Schools</a>
   <a class="tab" data-tab="passages" href="#/passages">Vedic passages</a>
   <a class="tab" data-tab="ideas" href="#/ideas">Ideas</a>
+  <a class="tab" data-tab="people" href="#/people">People</a>
   <a class="tab" data-tab="method" href="#/method">Method</a>
   <div class="sbox"><input class="find" id="find" type="search" autocomplete="off" placeholder="Search schools, people, passages, ideas…  ( / )" aria-label="Search"><div class="res" id="res" hidden></div></div>
 </div></nav>
@@ -215,11 +216,12 @@ case(){
   const n=k=>ALL.filter(x=>x.k===k).length,tr=schools.filter(s=>TRK.includes(s.parent)).length,gr=schools.filter(s=>byId[s.parent]).length;
   document.title="The case · Vaṭa Vṛkṣa";
   const card=(href,b,sm)=>`<a class="card" href="${href}"><b>${b}</b><small>${sm}</small></a>`;
-  return `<div class="essay"><div class="k">The case</div><h1>The Veda is the root</h1>
-  <p class="lede" style="margin-bottom:22px">I do not think Indian philosophy is forty-four threads lying side by side. I think it is one tree. Here is the claim, the evidence I have for it, and the places where I think the evidence runs out.</p>
+  return `<div class="essay"><div class="k">The case</div><h1>One thread, from the Veda</h1>
+  <p class="lede" style="margin-bottom:22px">I take <a href="https://darshanamap.com/">darshanamap.com</a> as my baseline. It lists 44 schools of Indian philosophy, and I use its list as it stands. I do not accept its picture. It lays the schools side by side. I hold that one thread runs through all of them from the Veda, and that even the schools that refused the Vedic rite did their thinking inside the frame the Veda built. These pages are my case.</p>
   <h2>The claim</h2>
   <p>The hymns ask the questions. The Brāhmaṇas turn them into the rite. The Āraṇyakas take the rite inward. The Upaniṣads ask who it is that knows. These are the four layers of the trunk.</p>
   <p>Every school after that starts from one of those layers, or from a school that did. ${tr} leave the trunk directly. ${gr} grow from another school, some of them five schools out. Three stand on other soil, and I draw them there.</p>
+  <p>So the thread is continuous. No school on this tree begins from nothing. Each one takes over what the school below it held, changes part of it and adds a doctrine of its own.</p>
   <p class="anchor">One leads to another. That is how a tree grows.</p>
   <h2>What I count as evidence</h2>
   <p>I do not go looking for the word. A school may never say <i>karma</i> or <i>ātman</i> the way the Veda says it. I look for the idea.</p>
@@ -228,12 +230,15 @@ case(){
   <div class="meter"><i style="flex:${n(3)};background:var(--hl)"></i><i style="flex:${n(2)};background:var(--hl);opacity:.55"></i><i style="flex:${n(1)};background:var(--hl);opacity:.28"></i><i style="flex:${n(0)};background:var(--line)"></i></div>
   <p class="sub ui" style="font-size:13px">${n(3)} clear · ${n(2)} partial · ${n(1)} faint · ${n(0)} none found</p>
   <p>For each one I put the Vedic passage beside the school's own text and say what kind of link it is. ${NVER[0]} of those ${NVER[0]+NVER[1]} citations I have found in a source text, at the verse cited. The rest are marked as still to check. <a href="#/method">The method page</a> says exactly what I checked against.</p>
-  <h2>The schools that said no</h2>
-  <p>The Buddha, Mahāvīra and the Cārvākas reject the authority of the Veda. I draw them on the tree anyway, with a broken line.</p>
+  <h2>Those who refused the rite stayed in the frame</h2>
+  <p>The Buddha, Mahāvīra and the Cārvākas refuse the sacrifice and the authority of the Veda. Look at what they keep.</p>
+  <p>They keep the questions: what the self is, what an act does to the one who acts, what is reborn, what release is. They keep the words: <a href="#/idea/karma">karma</a>, <a href="#/idea/dharma">dharma</a>, <a href="#/idea/samsara">saṃsāra</a>, <a href="#/idea/moksha">mokṣa</a>, <a href="#/idea/tapas">tapas</a>, <a href="#/idea/yoga">yoga</a>. They keep the renouncer's life, which the Bṛhadāraṇyaka had already described at <a href="#/passage/bu-3-5-1">3.5.1</a>: men who give up sons, wealth and worlds and live on alms.</p>
+  <p>And the turn away from the outer rite is Vedic before it is Buddhist or Jaina. The Āraṇyakas had taken the sacrifice into the mind. The Chāndogya says a person's life is the sacrifice (3.16.1) and names its gifts: austerity, giving, uprightness, non-harm, truthfulness (3.17.4). When the Buddha tells a brahmin that the best sacrifice is giving and virtue with no animal killed, he is finishing a sentence the Upaniṣad began.</p>
+  <p class="anchor">They dropped the rite and the authority of the text. They did not leave the frame.</p>
   <p>A teacher who says <i>anattā</i> is answering someone who said <i>ātman</i>. The Buddha's 'this is not my self' runs the same negation Yājñavalkya runs at <a href="#/passage/bu-3-9-26">BU 3.9.26</a>, through every part of a person, and stops without affirming what Yājñavalkya affirms. The view that the body is the self is in the Chāndogya, in Virocana's mouth, before any Cārvāka sūtra. Bhagavatpāda reports the Lokāyata position on the first pages of his Brahma Sūtra Bhāṣya and answers it.</p>
   <p>The dissent is inside the conversation. That does not make the Buddha a Vedāntin. It makes him a branch.</p>
-  <h2>Where I differ from darshanamap</h2>
-  <p><a href="https://darshanamap.com/">darshanamap.com</a> draws these same 44 schools along a timeline. It hangs nine of them from its Veda thread. It leaves sixteen with no parent at all.</p>
+  <h2>The baseline, and where I leave it</h2>
+  <p>darshanamap draws these 44 schools along a timeline. It hangs nine of them from its Veda thread. It leaves sixteen with no parent at all.</p>
   <p>Take away the Veda thread and the three on other soil, and twelve are left: Early Buddhism, the Jainas, Cārvāka, Ājīvika, Ajñāna, Nyāya, Vaiśeṣika, Pāśupata, Śaiva Siddhānta, Kaumāram, Bhakti and the Reformers. I think every one of the twelve has a parent, and each school page shows which layer of the trunk it left from and what it kept.</p>
   <p>darshanamap is the better map of people and dates. It has 282 thinkers and events and who answered whom. Go there for that. Come here for what grew from what.</p>
   <h2>Where my case is weak</h2>
@@ -243,10 +248,11 @@ case(){
   <li><b>Ājīvika and Ajñāna.</b> No text of theirs survives. I keep them on the tree because they shared the debate. I cannot show more.</li>
   <li><b>The Jainas</b> hold their teaching to be eternal and independent of the Veda. I show shared ideas. I do not show borrowing.</li>
   <li><b>The steps.</b> The kept, changed and added lines are my summaries. They are not yet tied to quoted passages the way the direct proofs are.</li></ul>
-  <p>A shadow shows that the idea was present. It does not settle who had it first. I hold the thesis, and I have marked where it is not yet proved.</p>
-  <p class="anchor">One root. The rest is growth.</p>
+  <p>A shadow shows that the idea was present. It does not by itself settle who had it first. Where a step is still my summary, or a citation is still unchecked, the page says so.</p>
+  <p>None of that breaks the thread. Forty-one of the forty-four schools reach the Veda by a path I can name step by step, and the ones that argue hardest against it argue in its words.</p>
+  <p class="anchor">One thread, from the hymns to the last branch. The rest is growth.</p>
   <h2>Where to go next</h2></div>
-  <div class="next">${card("../","The tree","All 44 schools on one banyan. Tap a school and its path lights up.")}${card("#/school/sankhya","Sāṃkhya","A clean first example: three doctrines, each set beside its Vedic passage.")}${card("#/school/thera","Early Buddhism","The hardest case, and the one I spent longest on.")}${card("#/school/yogacara","Yogācāra","Eight steps from the hymns. A path with no shortcut.")}${card("#/passage/rv-10-129-1","RV 10.129","The hymn of creation and the schools that reach it.")}${card("#/idea/karma","karma","One idea from ritual act to moral law to fine matter.")}</div>`;
+  <div class="next">${card("#/people","People and texts","Every school's teachers and works, in the order of the tree.")}${card("../","The tree","All 44 schools on one banyan. Tap a school and its path lights up.")}${card("#/school/sankhya","Sāṃkhya","A clean first example: three doctrines, each set beside its Vedic passage.")}${card("#/school/thera","Early Buddhism","The hardest case, and the one I spent longest on.")}${card("#/school/yogacara","Yogācāra","Eight steps from the hymns. A path with no shortcut.")}${card("#/passage/rv-10-129-1","RV 10.129","The hymn of creation and the schools that reach it.")}${card("#/idea/karma","karma","One idea from ritual act to moral law to fine matter.")}</div>`;
 },
 schools(){
   const n=k=>ALL.filter(x=>x.k===k).length;
@@ -307,6 +313,13 @@ idea(id){
   <h2>What each branch did with it</h2>${Object.entries(c.carry).map(([k,v])=>`<a class="rowl" href="#/school/${k}"><span class="l">${h(byId[k].name)}</span><span>${h(v)}</span>${tiePill(byId[k])}</a>`).join("")}
   ${Object.keys(c.reject).length?`<h2>Refused by</h2>${Object.entries(c.reject).map(([k,v])=>`<a class="rowl" href="#/school/${k}"><span class="l">✕ ${h(byId[k].name)}</span><span>${h(v)}</span>${tiePill(byId[k])}</a>`).join("")}`:""}`;
 },
+people(){
+  const n=schools.reduce((a,s)=>a+people(s).length,0);
+  document.title="People and texts · Vaṭa Vṛkṣa";
+  return `<div class="k">Who carried it</div><h1>People and texts</h1>
+  <p class="lede">${n} teachers and works, school by school, in the order of the tree. A school is its people. Dates are the standard ones, given from memory, and many early ones are approximate or disputed.</p>
+  ${schools.map(s=>people(s).length?`<h2 id="pp-${s.id}"><a href="#/school/${s.id}" style="text-decoration:none">${h(full(s))}</a> <small class="ui" style="font-size:14px;color:var(--mute);font-weight:400">${h(s.era)} · ${steps(s)?"grows from "+h(from(s)):"own soil"}</small></h2><ul class="ppl">${people(s).map(p=>`<li><b>${h(p[0])}</b><small>${h(p[1])}</small><span>${h(p[2])}</span></li>`).join("")}</ul>`:"").join("")}`;
+},
 method(){
   return `<div class="k">Method</div><h1>How I built this, and what it does not show</h1>
   <p class="lede">My claim on every page is narrow. The idea, or its outline, stands in the Vedic corpus, and the school reached it through the schools beneath it. Both texts are on the page so you can check me.</p>
@@ -328,7 +341,7 @@ method(){
 function route(){
   const [,view="schools",arg]=location.hash.split("/");
   document.title="The proof · Vaṭa Vṛkṣa";
-  const map={case:"case",schools:"schools",school:"schools",passages:"passages",passage:"passages",ideas:"ideas",idea:"ideas",method:"method"};
+  const map={people:"people",case:"case",schools:"schools",school:"schools",passages:"passages",passage:"passages",ideas:"ideas",idea:"ideas",method:"method"};
   app.innerHTML=(V[view]||V.schools)(arg);
   document.querySelectorAll(".tab[data-tab]").forEach(t=>{t.removeAttribute("aria-current");if(t.dataset.tab===(map[view]||"schools"))t.setAttribute("aria-current","page")});
   window.scrollTo(0,0);
@@ -341,7 +354,7 @@ schools.forEach(s=>people(s).forEach(p=>INDEX.push(["Person",p[0],"#/school/"+s.
 Object.entries(PASS).forEach(([k,p])=>INDEX.push(["Passage",p.loc,"#/passage/"+k,p.sa||"",p.items.map(x=>x.d).join(" ")]));
 CONCEPTS.forEach(c=>INDEX.push(["Idea",c.name,"#/idea/"+c.id,c.q,c.dev]));
 ALL.forEach(x=>INDEX.push(["Doctrine",x.d,"#/school/"+x.s.id,x.s.name+(x.loc?" · "+x.loc:""),x.gloss]));
-[["The case","#/case"],["Method","#/method"],["All schools","#/schools"],["All Vedic passages","#/passages"],["All ideas","#/ideas"]].forEach(r=>INDEX.push(["Page",r[0],r[1],"",""]));
+[["The case","#/case"],["People and texts","#/people"],["Method","#/method"],["All schools","#/schools"],["All Vedic passages","#/passages"],["All ideas","#/ideas"]].forEach(r=>INDEX.push(["Page",r[0],r[1],"",""]));
 const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 INDEX.forEach(r=>{r[5]=fold(r[1]);r[6]=fold(r[3]+" "+r[4])});
 const find=document.getElementById("find"),res=document.getElementById("res");let cur=0,hits=[];

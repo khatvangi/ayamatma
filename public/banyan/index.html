@@ -79,7 +79,7 @@ a.row{text-decoration:none;color:inherit}a.row b{color:var(--hl)}
 .cta.ghost{background:transparent;color:var(--hl);border:1px solid var(--hl)}
 .hub{max-width:1500px;margin:0 auto;padding:0 28px 26px}
 .hub h2{font-size:20px;margin:6px 0 10px}
-.hub .g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.hub .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .hub a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .hub a:hover{border-color:var(--hl)}
 .hub b{display:block;font-size:18px}.hub small{display:block;color:var(--mute);font:13.5px/1.4 system-ui,sans-serif;margin-top:4px}
@@ -147,6 +147,7 @@ details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summ
   <a class="tab" href="proof/#/schools">Schools</a>
   <a class="tab" href="proof/#/passages">Vedic passages</a>
   <a class="tab" href="proof/#/ideas">Ideas</a>
+  <a class="tab" href="proof/#/people">People</a>
   <a class="tab" href="proof/#/method">Method</a>
   <div class="sbox"><input class="find" id="find" type="search" autocomplete="off" placeholder="Search schools, people, passages…  ( / )" aria-label="Search"><div class="res" id="res" hidden></div></div>
   <a class="tab" href="/">← ayamatma.com</a>
@@ -154,8 +155,8 @@ details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summ
 <header>
   <div class="kicker">वटवृक्ष · Vaṭa Vṛkṣa</div>
   <h1>One root. <em>Many trunks.</em></h1>
-  <p class="lede">Forty-four schools of Indian philosophy, drawn the way they grew. <b>One leads to another.</b> A school takes what the school below it held, changes part of it and adds a doctrine of its own. The next school starts from there. Tap any school and follow it down to the hymns.</p>
-  <details class="more"><summary>What is this?</summary><p><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws these same 44 schools as threads along a timeline. The Veda is one thread among them, and sixteen schools hang from nothing. I think that picture is upside down. The Veda is the root, and the schools grew from it. <a href="proof/#/case" style="color:inherit">I make the case here.</a> I do not go looking for the word. A school may never say <i>karma</i> or <i>ātman</i> the Vedic way. I look for the idea, and the idea is in the hymns, the ritual prose or the Upaniṣads before the school has a name. Most schools do not touch the Veda directly. Yogācāra stands on Madhyamaka, Madhyamaka on early Buddhism, and early Buddhism on the Upaniṣads it argues with. Where a school's own text does reach straight back, a blue thread marks it. Turn on <i>Direct shadows</i> to see them all.</p></details>
+  <p class="lede">Forty-four schools of Indian philosophy, drawn the way they grew. One thread runs through all of them from the Veda. Even the schools that refused the Vedic rite did their thinking inside its frame. <b>One leads to another.</b> A school takes what the school below it held, changes part of it and adds a doctrine of its own. The next school starts from there. Tap any school and follow it down to the hymns.</p>
+  <details class="more"><summary>What is this?</summary><p>I take <a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> as my baseline and use its list of 44 schools as it stands. I do not accept its picture. It lays the schools side by side along a timeline, with the Veda as one thread among them and sixteen schools hanging from nothing. I think that picture is upside down. The Veda is the root, and the schools grew from it. <a href="proof/#/case" style="color:inherit">I make the case here.</a> I do not go looking for the word. A school may never say <i>karma</i> or <i>ātman</i> the Vedic way. I look for the idea, and the idea is in the hymns, the ritual prose or the Upaniṣads before the school has a name. Most schools do not touch the Veda directly. Yogācāra stands on Madhyamaka, Madhyamaka on early Buddhism, and early Buddhism on the Upaniṣads it argues with. Where a school's own text does reach straight back, a blue thread marks it. Turn on <i>Direct shadows</i> to see them all.</p></details>
   <div class="bar" id="bar" aria-hidden="true"></div>
   <div class="barcap" id="barcap"></div>
   <div class="tally" id="tally" role="group" aria-label="Filter by kind of tie"></div>
@@ -337,6 +338,7 @@ function showIntro(){
   <a class="row" href="proof/#/schools"><b>Schools →</b><small>All ${schools.length}, each with its path from the root and its texts.</small></a>
   <a class="row" href="proof/#/passages"><b>Vedic passages →</b><small>${PSET.size} passages, each with the schools that reach it.</small></a>
   <a class="row" href="proof/#/ideas"><b>Ideas →</b><small>${CONCEPTS.length} ideas followed from the trunk to the branches.</small></a>
+  <a class="row" href="proof/#/people"><b>People and texts →</b><small>The teachers and works of every school, in the order of the tree.</small></a>
   <a class="row" href="proof/#/method"><b>Method →</b><small>How I built the proof, what I checked it against and what is still open.</small></a>
   <h3>Direct shadows</h3>
   <p><span class="badge s3" style="margin:0 6px 0 0">clear</span><span class="note">The idea is stated in the Vedic text.</span></p>
@@ -344,7 +346,7 @@ function showIntro(){
   <p><span class="badge s1" style="margin:0 6px 0 0">faint</span><span class="note">An analogy only.</span></p>
   <p><span class="badge late" style="margin:0 6px 0 0">late</span><span class="note">The Upaniṣad cited is usually dated after the Buddha.</span></p>
   <h3>Branch colour</h3>${order.slice(1).map(k=>`<p><span class="tie" style="margin:0 0 3px"><i style="background:${TIES[k].color}"></i>${TIES[k].name} · ${counts[k]}</span><br><span class="note">${TIES[k].blurb}</span></p>`).join("")}
-  <h3>Where I stand</h3><p class="caveat">Even the schools that reject the Veda are arguing with ideas that stand in it. The Cārvāka view that the body is the self is recorded at ChU 8.8. The Buddha's 'this is not my self' uses the negation Yājñavalkya uses at BU 3.9.26 and carries it further. That does not settle who borrowed from whom, and I do not claim it does. Where I found no shadow, the page says none found.</p>`;
+  <h3>Where I stand</h3><p class="caveat">The thread from the Veda is continuous. Even the schools that reject the Veda are arguing with ideas that stand in it, and in its words. The Cārvāka view that the body is the self is recorded at ChU 8.8. The Buddha's 'this is not my self' uses the negation Yājñavalkya uses at BU 3.9.26 and carries it further. That does not settle who borrowed from whom, and I do not claim it does. Where I found no shadow, the page says none found.</p>`;
 }
 function showTie(k){
   const list=schools.filter(s=>s.tie===k);
@@ -416,6 +418,7 @@ document.getElementById("hub").innerHTML=`<h2>Everything behind the tree</h2><di
   <a href="proof/#/schools"><b>Schools</b><small>${schools.length} schools. Each page gives the path from the root, step by step, with the people and texts that carried it.</small><span class="go">Open the schools →</span></a>
   <a href="proof/#/passages"><b>Vedic passages</b><small>${PSET.size} passages from the hymns to the Upaniṣads, each set beside the school texts that reach it.</small><span class="go">Open the passages →</span></a>
   <a href="proof/#/ideas"><b>Ideas</b><small>${CONCEPTS.map(c=>c.name).slice(0,6).join(", ")} and ${CONCEPTS.length-6} more, each followed up the branches.</small><span class="go">Open the ideas →</span></a>
+  <a href="proof/#/people"><b>People and texts</b><small>Who carried each school and in which works, from Bādarāyaṇa and Pāṇini to Ambedkar.</small><span class="go">Open the people →</span></a>
   <a href="proof/#/method"><b>Method</b><small>What a path is, what a direct shadow is, how I grade, and which citations I have checked against the text.</small><span class="go">Read the method →</span></a></div>`;
 draw();showIntro();
 if(byId[location.hash.slice(1)])select(location.hash.slice(1));
@@ -437,7 +440,7 @@ schools.forEach(x=>(PEOPLE[x.id]||[]).forEach(p=>INDEX.push(["Person",p[0],()=>s
 CONCEPTS.forEach(c=>INDEX.push(["Idea",c.name,()=>{state.concept=c.id;state.sel=null;state.tie=null;applyState();showConcept()},c.q,c.dev]));
 STRATA.forEach(t=>INDEX.push(["Trunk",t.name,()=>showStratum(t),t.era,""]));
 {const seen={};Object.entries(SH).forEach(([k,l])=>l.forEach(r=>{INDEX.push(["Doctrine",r[0],()=>select(k),byId[k].name+(r[2]?" · "+r[2]:""),r[4]]);if(r[1]&&!seen[r[2]]){seen[r[2]]=1;INDEX.push(["Passage",r[2],"proof/#/passage/"+slug(r[2]),r[3],""])}}))}
-[["The case","proof/#/case"],["Method","proof/#/method"]].forEach(r=>INDEX.push(["Page",r[0],r[1],"",""]));
+[["The case","proof/#/case"],["People and texts","proof/#/people"],["All schools","proof/#/schools"],["All Vedic passages","proof/#/passages"],["All ideas","proof/#/ideas"],["Method","proof/#/method"]].forEach(r=>INDEX.push(["Page",r[0],r[1],"",""]));
 INDEX.forEach(r=>{r[5]=fold(r[1]);r[6]=fold(r[3]+" "+r[4])});
 const find=document.getElementById("find"),res=document.getElementById("res");let cur=0,hits=[];
 function search(){const q=fold(find.value.trim());if(!q){res.hidden=true;return}
