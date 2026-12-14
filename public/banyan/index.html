@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaṭa Vṛkṣa — the banyan of Indian thought, from the root</title>
+<meta name="description" content="Forty-four schools of Indian philosophy drawn as one banyan, each graded by how it is tied to the Vedic corpus.">
+<style>
+:root{
+  --bg:#f6f1e4;--panel:#fffaf0;--ink:#2b2318;--mute:#6f6453;--line:#d9cfba;--soil:#e7dcc3;--soil2:#d8caa9;
+  --bark:#6b4a2b;--bark2:#8a6540;--barkText:#fff6e2;
+  --tA:#2f6b3a;--tB:#7d9a2b;--tC:#c0851a;--tD:#b3452d;--tE:#6f7480;--hl:#1d4f91;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17140f;--panel:#201c15;--ink:#efe6d2;--mute:#a79b85;--line:#3a3327;--soil:#241f17;--soil2:#2e281d;
+  --bark:#8a6540;--bark2:#a5794c;--barkText:#1a140c;
+  --tA:#5fae6d;--tB:#a9c653;--tC:#e0a63c;--tD:#e0735a;--tE:#9aa0ad;--hl:#7fb2f0;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+button{font:inherit;color:inherit;cursor:pointer}
+header{padding:22px 28px 6px;max-width:1500px;margin:0 auto}
+.kicker{font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:8px 0 8px;font-weight:600}
+h1 em{color:var(--tA);font-style:italic}
+.lede{max-width:860px;color:var(--mute);margin:0 0 14px;font-size:16px}
+.lede b{color:var(--ink);font-weight:600}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:8px;font:14px system-ui,sans-serif}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.chip b{font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{outline:2px solid var(--hl);outline-offset:1px}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;max-width:860px;margin:10px 0 2px;gap:2px}
+.bar span{display:block;height:100%}
+.barcap{font:13px system-ui,sans-serif;color:var(--mute);max-width:860px}
+.concepts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0;font:14px system-ui,sans-serif}
+.concepts>span{color:var(--mute);margin-right:4px}
+.cbtn{border:1px solid var(--line);background:transparent;border-radius:6px;padding:4px 10px;font-family:Georgia,serif;font-style:italic;font-size:15px}
+.cbtn[aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;max-width:1500px;margin:0 auto;padding:10px 28px 30px;align-items:start}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+svg{display:block;width:100%;min-width:900px;height:auto}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+aside h2{font-size:22px;margin:2px 0 2px;line-height:1.2}
+aside h3{font:600 11.5px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
+aside p{margin:0 0 8px}
+.era{color:var(--mute);font:13px system-ui,sans-serif}
+.tie{display:inline-flex;align-items:center;gap:7px;font:600 13px system-ui,sans-serif;margin:8px 0 0;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.tie i{width:10px;height:10px;border-radius:50%}
+.rel{font:12px ui-monospace,Menlo,monospace;color:var(--mute);display:block;margin-top:4px}
+.caveat{border-left:3px solid var(--tD);padding:2px 0 2px 12px;color:var(--ink)}
+.root{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:0 0 8px;background:var(--bg)}
+.root .loc{font:600 13px system-ui,sans-serif}
+.root .sa{font-style:italic;display:block;margin:2px 0}
+.badge{font:600 10.5px system-ui,sans-serif;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.badge.ok{background:var(--tA);color:#fff}.badge.todo{border:1px solid var(--line);color:var(--mute)}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:7px 0}
+.row b{font-weight:600}.row.no b{color:var(--tD)}.row small{display:block;color:var(--mute);font-size:13.5px}
+.clink{background:none;border:0;border-bottom:1px dotted var(--mute);padding:0;font-style:italic;margin-right:10px}
+.note{font-size:13.5px;color:var(--mute)}
+footer{max-width:1500px;margin:0 auto;padding:0 28px 40px;color:var(--mute);font-size:14px}
+footer p{max-width:900px}
+footer a{color:inherit}
+/* tree */
+.edge{fill:none;stroke-linecap:round}
+.prop{fill:none;stroke:var(--bark2);stroke-width:1.6;opacity:.75}
+.nd{cursor:pointer}
+.nd circle{stroke:var(--panel);stroke-width:2.5}
+.nd text,.lab{font:13px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.nd.big text{font-weight:700;font-size:14.5px}
+.nd:hover circle,.nd:focus circle{stroke:var(--hl);stroke-width:3}
+.nd:focus{outline:none}
+.nd.sel circle{stroke:var(--hl);stroke-width:4}
+.dim{opacity:.16}
+.nd.no circle{fill:var(--panel)!important;stroke-width:3}
+.cnote{font:italic 12px Georgia,serif;fill:var(--hl)}
+.stratum{cursor:pointer}.stratum text{font:600 12px system-ui,sans-serif;fill:var(--barkText);pointer-events:none}
+.stratum:hover path{filter:brightness(1.15)}
+.soiltxt{font:italic 12px Georgia,serif;fill:var(--mute)}
+.vedatxt{font:600 13px system-ui,sans-serif;fill:var(--ink)}
+.sh{fill:none;stroke:var(--hl);stroke-linecap:round;pointer-events:none;opacity:.28;transition:opacity .15s}
+.sh.s3{stroke-width:1.6}.sh.s2{stroke-width:1.2;stroke-dasharray:6 4}.sh.s1{stroke-width:1;stroke-dasharray:1.5 5}
+.sh.on{opacity:.95;stroke-width:2.6}.sh.off{opacity:0}
+svg.noshadow .sh:not(.on){opacity:0}
+.badge.s3{background:var(--hl);color:#fff}.badge.s2{border:1px solid var(--hl);color:var(--hl)}.badge.s1,.badge.s0{border:1px dashed var(--mute);color:var(--mute)}.badge.late{border:1px solid var(--tD);color:var(--tD)}
+.shd{border-left:3px solid var(--hl);padding:2px 0 4px 12px;margin:0 0 12px}.shd b{display:block}.shd .sa{font-style:italic;display:block}.shd.s0{border-left-color:var(--line)}
+.toggle{margin-left:auto;border:1px solid var(--hl);color:var(--hl);background:transparent;border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif}.toggle[aria-pressed=true]{background:var(--hl);color:#fff}
+.axis{font:11px system-ui,sans-serif;fill:var(--mute);letter-spacing:.08em}
+@media (max-width:1000px){main{grid-template-columns:1fr;padding:10px 12px 24px}aside{position:static;max-height:none}header,footer{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">वटवृक्ष · Vaṭa Vṛkṣa</div>
+  <h1>One root. <em>Many trunks.</em></h1>
+  <p class="lede"><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws Indian philosophy as 44 parallel threads, with the Veda as one thread among them. This page turns that picture over. It keeps the same 44 schools and starts at the root. <b>Do not look for the word. Look for the shadow.</b> A school may never say <i>karma</i> or <i>ātman</i> the Vedic way, yet the idea it builds on, or argues with, is already standing in the hymns, the ritual prose or the Upaniṣads. Each blue thread runs from a school's doctrine to the place in the trunk where its shadow falls.</p>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="barcap" id="barcap"></div>
+  <div class="tally" id="tally" role="group" aria-label="Filter by kind of tie"></div>
+  <div class="concepts" id="concepts" role="group" aria-label="Follow a word up the tree"><span>Follow an idea up the tree:</span></div>
+</header>
+<main>
+  <div class="stage"><svg id="tree" viewBox="0 0 1600 960" role="group" aria-label="Banyan tree of 44 schools rooted in the Vedic corpus"></svg></div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<footer>
+  <p><b>How to read it.</b> Time runs upward from the root. A blue thread is a shadow: solid where the idea is plainly stated in the Vedic text, dashed where half of it or its form is there, dotted where it is only an analogy. Branch colour is the kind of tie, not the family. A dashed branch is dissent: the school rejects the Veda's authority while arguing in its vocabulary. A thin root dropping to the ground means the branch also stands on soil of its own. Leafless twigs are schools whose texts are lost.</p>
+  <p><b>What this does and does not show.</b> The grades use the relation types of the <i>vedic_concept_genealogy</i> research protocol (explicit citation, semantic precursor, shared problem, documented critique, debated influence). Only the karma passages are checked into that project's database so far; every other locator here is a standard citation still to be verified there. A shadow shows that the idea was present in the Vedic corpus. Where the Upaniṣad cited is usually dated after the Buddha, the shadow is flagged <i>late</i> and priority is open.</p>
+  <p>School list and dates after darshanamap.com. Summaries are paraphrase, not translation.</p>
+</footer>
+<script src="data.js"></script>
+<script src="shadows.js"></script>
+<script>
+const NS="http://www.w3.org/2000/svg", svg=document.getElementById("tree"), panel=document.getElementById("panel");
+const el=(n,a={},t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+const h=(s)=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const GROUND=800, TX=800;
+const schools=S.map(r=>({id:r[0],name:r[1],x:r[2],y:r[3],parent:r[4],tie:r[5],era:r[6],anchor:r[7],adds:r[8],caveat:r[9],lab:r[10],...(r[11]||{})}));
+const byId=Object.fromEntries(schools.map(s=>[s.id,s]));
+const kids={};schools.forEach(s=>{(kids[s.parent]=kids[s.parent]||[]).push(s)});
+const weight=s=>1+(kids[s.id]||[]).reduce((a,k)=>a+weight(k),0);
+const halfW=y=>30+18*(y-440)/(GROUND-440);            // trunk half-width
+const stratumPt={sam:750,bra:655,ara:575,upa:490};
+let state={tie:null,concept:null,sel:null,all:true};
+const shadowsOf=s=>{const out=[];for(let p=s;p;p=byId[p.parent])(SH[p.id]||[]).forEach(r=>out.push({d:r[0],st:r[1],loc:r[2],sa:r[3],gloss:r[4],k:r[5],late:r[6],own:p===s,from:p}));return out};
+const best=s=>Math.max(0,...shadowsOf(s).map(x=>x.k));
+
+function draw(){
+  svg.textContent="";
+  const g=(c)=>svg.appendChild(el("g",{class:c||""}));
+  // ground
+  const soil=g();
+  soil.appendChild(el("path",{d:`M0 ${GROUND} Q800 ${GROUND-14} 1600 ${GROUND} L1600 960 L0 960Z`,fill:"var(--soil)"}));
+  soil.appendChild(el("path",{d:`M0 ${GROUND+70} Q800 ${GROUND+50} 1600 ${GROUND+70} L1600 960 L0 960Z`,fill:"var(--soil2)",opacity:.5}));
+  soil.appendChild(el("text",{x:18,y:GROUND+22,class:"axis"},"THE ROOT · FOUR VEDAS"));
+  soil.appendChild(el("text",{x:18,y:28,class:"axis"},"↑ LATER"));
+  // main roots → four Vedas
+  VEDAS.forEach(v=>{
+    soil.appendChild(el("path",{d:`M${TX+(v.x-TX)*.12} ${GROUND-4} C${TX+(v.x-TX)*.3} ${GROUND+50}, ${v.x} ${v.y-70}, ${v.x} ${v.y-18}`,class:"edge",stroke:"var(--bark)","stroke-width":13}));
+    soil.appendChild(el("text",{x:v.x,y:v.y+4,"text-anchor":"middle",class:"vedatxt"},v.name));
+  });
+  // prop roots & saplings (behind branches)
+  const props=g();
+  schools.forEach(s=>{
+    if(s.prop){
+      [-5,0,6].forEach((o,i)=>props.appendChild(el("path",{class:"prop","data-id":s.id,d:`M${s.x+o} ${s.y+8} C${s.x+o+10-i*9} ${s.y+(GROUND-s.y)*.35}, ${s.x+o-9+i*8} ${s.y+(GROUND-s.y)*.7}, ${s.x+o*1.6} ${GROUND-2}`})));
+      props.appendChild(el("text",{x:s.x,y:GROUND+20,"text-anchor":"middle",class:"soiltxt","data-id":s.id},s.prop));
+    }
+    if(!s.parent){
+      props.appendChild(el("path",{class:"edge","data-id":s.id,d:`M${s.x} ${GROUND} C${s.x+8} ${GROUND-40}, ${s.x-8} ${s.y+50}, ${s.x} ${s.y}`,stroke:"var(--tE)","stroke-width":5,"stroke-dasharray":"1 8"}));
+      if(s.soil)props.appendChild(el("text",{x:s.x>800?1590:10,y:GROUND+40,"text-anchor":s.x>800?"end":"start",class:"soiltxt","data-id":s.id},s.soil));
+    }
+  });
+  // branches
+  const br=g();
+  const edges=schools.filter(s=>s.parent).sort((a,b)=>weight(b)-weight(a));
+  edges.forEach(s=>{
+    let x1,y1;const p=byId[s.parent];
+    if(p){x1=p.x;y1=p.y}else{y1=stratumPt[s.parent];x1=s.id==="veda"?TX:TX+Math.sign(s.x-TX)*(halfW(y1)-8)}
+    if(s.id==="veda"){br.appendChild(el("path",{class:"edge",d:`M${TX} 445 L${TX} ${s.y}`,stroke:"var(--bark)","stroke-width":52}));return}
+    const dx=s.x-x1, dy=s.y-y1, up=Math.abs(dy)>Math.abs(dx)*1.3;
+    const d=up?`M${x1} ${y1} C${x1+dx*.1} ${y1+dy*.55}, ${s.x-dx*.3} ${s.y-dy*.35}, ${s.x} ${s.y}`
+              :`M${x1} ${y1} C${x1+dx*.45} ${y1}, ${s.x-dx*.15} ${s.y-dy*.55}, ${s.x} ${s.y}`;
+    const w=Math.min(15,3+weight(s)*1.25);
+    br.appendChild(el("path",{class:"edge","data-id":s.id,d,stroke:TIES[s.tie].color,"stroke-width":w,"stroke-dasharray":s.tie==="D"?`${w*1.6} ${w*1.1}`:"",opacity:.92}));
+  });
+  // shadow threads: node → the trunk layer where the idea already stands
+  const sg=g();const slot={};
+  schools.forEach(s=>(SH[s.id]||[]).forEach((r,i)=>{
+    if(!r[1])return;const st=STRATA.find(x=>x.id===r[1]),side=s.x<TX?-1:1,key=r[1]+side;
+    slot[key]=(slot[key]||0)+1;const ty=st.y1+8+((slot[key]*13)%(st.y0-st.y1-16)),tx=TX+side*(halfW(ty)-3);
+    const mx=(s.x+tx)/2,my=Math.max(s.y,ty)+Math.min(90,Math.abs(s.x-tx)*.12)+(s.y<ty?-Math.abs(s.y-ty)*.25:0);
+    sg.appendChild(el("path",{class:"sh s"+r[5],"data-sh":s.id,"data-i":i,d:`M${s.x} ${s.y} Q${mx} ${my} ${tx} ${ty}`}));
+  }));
+  // trunk
+  const tr=g();
+  STRATA.forEach((st,i)=>{
+    const a=halfW(st.y0),b=halfW(st.y1),gs=el("g",{class:"stratum","data-st":st.id,tabindex:0,role:"button","aria-label":st.name});
+    gs.appendChild(el("path",{d:`M${TX-a} ${st.y0} L${TX-b} ${st.y1} L${TX+b} ${st.y1} L${TX+a} ${st.y0}Z`,fill:i%2?"var(--bark2)":"var(--bark)"}));
+    gs.appendChild(el("text",{x:TX,y:(st.y0+st.y1)/2+4,"text-anchor":"middle"},st.name));
+    gs.addEventListener("click",()=>showStratum(st));gs.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showStratum(st)}});
+    tr.appendChild(gs);
+  });
+  // nodes
+  const ng=g();
+  schools.forEach(s=>{
+    const n=el("g",{class:"nd"+(s.big?" big":""),"data-id":s.id,tabindex:0,role:"button","aria-label":`${s.full||s.name}: ${TIES[s.tie].name}`});
+    const r=s.big?12:8.5;
+    n.appendChild(el("circle",{cx:s.x,cy:s.y,r,fill:s.dead?"var(--panel)":TIES[s.tie].color,stroke:s.dead?TIES[s.tie].color:"" ,style:s.dead?`stroke:${TIES[s.tie].color};stroke-dasharray:3 2.5`:""}));
+    const pos={b:[0,r+16,"middle"],a:[0,-r-8,"middle"],l:[-r-7,4.5,"end"],r:[r+7,4.5,"start"]}[s.lab||"b"];
+    n.appendChild(el("text",{x:s.x+pos[0],y:s.y+pos[1],"text-anchor":pos[2]},s.name));
+    n.addEventListener("click",()=>select(s.id));
+    n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(s.id)}});
+    ng.appendChild(n);
+  });
+  applyState();
+}
+
+// concept inheritance: nearest ancestor (or self) with a carry / reject entry
+function conceptStatus(c,s){
+  for(let p=s;p;p=byId[p.parent]){
+    if(c.reject[p.id]!=null)return{kind:"no",note:c.reject[p.id],own:p===s,from:p};
+    if(c.carry[p.id]!=null)return{kind:"yes",note:c.carry[p.id],own:p===s,from:p};
+  }
+  return null;
+}
+function applyState(){
+  const c=state.concept&&CONCEPTS.find(x=>x.id===state.concept);
+  svg.querySelectorAll("[data-id]").forEach(n=>{
+    const s=byId[n.dataset.id];let dim=false,no=false;
+    if(state.tie&&s.tie!==state.tie)dim=true;
+    if(c){const st=conceptStatus(c,s);if(!st)dim=true;else if(st.kind==="no")no=true}
+    n.classList.toggle("dim",dim);
+    if(n.classList.contains("nd")){n.classList.toggle("no",no&&!dim);n.classList.toggle("sel",state.sel===s.id);
+      const circ=n.querySelector("circle");if(no&&!dim)circ.style.stroke=TIES.D.color;else if(!s.dead)circ.style.stroke="";}
+  });
+  const selLine=new Set();if(state.sel)for(let p=byId[state.sel];p;p=byId[p.parent])selLine.add(p.id);
+  svg.classList.toggle("noshadow",!state.all);
+  svg.querySelectorAll(".sh").forEach(n=>{const s=byId[n.dataset.sh];let off=false;
+    if(state.tie&&s.tie!==state.tie)off=true;if(c&&!conceptStatus(c,s))off=true;if(state.sel&&!selLine.has(s.id))off=true;
+    n.classList.toggle("off",off);n.classList.toggle("on",!!state.sel&&selLine.has(s.id))});
+  const tg=document.getElementById("toggle");if(tg)tg.setAttribute("aria-pressed",state.all);
+  document.querySelectorAll("#tally .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tie===state.tie));
+  document.querySelectorAll("#concepts .cbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===state.concept));
+}
+
+// header: tally
+const order=["T","A","B","C","D","E"], counts={};schools.forEach(s=>counts[s.tie]=(counts[s.tie]||0)+1);
+const tied=schools.length-counts.E, close=counts.T+counts.A+counts.B;
+const allSh=Object.values(SH).flat(), nk=k=>allSh.filter(r=>r[5]===k).length;
+const reached=schools.filter(s=>best(s)>=2).length, clear=schools.filter(s=>best(s)===3).length, bare=schools.filter(s=>best(s)===0);
+document.getElementById("bar").innerHTML=[[3,1],[2,.6],[1,.3]].map(([k,o])=>`<span style="flex:${nk(k)};background:var(--hl);opacity:${o}" title="${STRENGTH[k]}: ${nk(k)}"></span>`).join("")+`<span style="flex:${nk(0)};background:var(--line)" title="none found: ${nk(0)}"></span>`;
+document.getElementById("barcap").innerHTML=`<b style="color:var(--ink)">${reached} of ${schools.length}</b> schools have a doctrine whose shadow falls in the Vedic corpus, their own or their parent limb's; for ${clear} the shadow is clear. ${allSh.length} doctrines traced: ${nk(3)} clear, ${nk(2)} partial, ${nk(1)} faint, ${nk(0)} with none found. No shadow at all: ${bare.map(s=>s.name).join(", ")}.`;
+const tally=document.getElementById("tally");
+order.forEach(k=>{const b=document.createElement("button");b.className="chip";b.dataset.tie=k;b.title=TIES[k].blurb;
+  b.innerHTML=`<i style="background:${TIES[k].color}"></i>${TIES[k].name} <b>${counts[k]}</b>`;
+  b.onclick=()=>{state.tie=state.tie===k?null:k;state.sel=null;applyState();state.tie?showTie(k):(state.concept?showConcept():showIntro())};tally.appendChild(b)});
+const cwrap=document.getElementById("concepts");
+{const t=document.createElement("button");t.className="toggle";t.id="toggle";t.textContent="All shadows";t.onclick=()=>{state.all=!state.all;applyState()};tally.appendChild(t)}
+CONCEPTS.forEach(c=>{const b=document.createElement("button");b.className="cbtn";b.dataset.c=c.id;b.textContent=c.name;b.title=c.q;
+  b.onclick=()=>{state.concept=state.concept===c.id?null:c.id;state.sel=null;applyState();state.concept?showConcept():(state.tie?showTie(state.tie):showIntro())};cwrap.appendChild(b)});
+
+// panel views
+const tieBadge=k=>`<span class="tie"><i style="background:${TIES[k].color}"></i>${TIES[k].name}</span><span class="rel">${TIES[k].rel}</span>`;
+function showIntro(){
+  panel.innerHTML=`<h2>Look for the shadow</h2><p>Click any school to see where its ideas already stand in the Vedic corpus. Click a band of the trunk to see every shadow that layer casts. Or pick an idea above and follow it up the branches.</p>
+  <h3>Thread strength</h3>
+  <p><span class="badge s3" style="margin:0 6px 0 0">clear</span><span class="note">The idea is stated in the Vedic text.</span></p>
+  <p><span class="badge s2" style="margin:0 6px 0 0">partial</span><span class="note">Half the idea, or its form, is there.</span></p>
+  <p><span class="badge s1" style="margin:0 6px 0 0">faint</span><span class="note">An analogy only.</span></p>
+  <p><span class="badge late" style="margin:0 6px 0 0">late</span><span class="note">The Upaniṣad cited is usually dated after the Buddha.</span></p>
+  <h3>Branch colour</h3>${order.slice(1).map(k=>`<p><span class="tie" style="margin:0 0 3px"><i style="background:${TIES[k].color}"></i>${TIES[k].name} · ${counts[k]}</span><br><span class="note">${TIES[k].blurb}</span></p>`).join("")}
+  <h3>Stated plainly</h3><p class="caveat">Even the limbs that reject the Veda are arguing with ideas that stand in it. The body-is-self view of the Cārvākas is recorded at ChU 8.8. The Buddha's 'this is not my self' uses the negation Yājñavalkya uses at BU 3.9.26, and takes it further. A shadow shows the idea was standing there. It does not settle who borrowed. Where no shadow was found, the page says so.</p>`;
+}
+function showTie(k){
+  const list=schools.filter(s=>s.tie===k);
+  panel.innerHTML=`<h2>${TIES[k].name}</h2>${tieBadge(k)}<p style="margin-top:10px">${TIES[k].blurb}</p><h3>${list.length} school${list.length>1?"s":""}</h3>`+
+    list.map(s=>`<button class="row" data-go="${s.id}"><b>${h(s.full||s.name)}</b><small>${h(s.anchor)}</small></button>`).join("");
+  wire();
+}
+function showStratum(st){
+  state.sel=null;applyState();
+  const out=schools.filter(s=>s.parent===st.id);
+  panel.innerHTML=`<h2>${st.name}</h2><div class="era">${st.era} · layer of the trunk</div><p style="margin-top:10px">${h(st.text)}</p>`+
+    (()=>{const rows=[];schools.forEach(s=>(SH[s.id]||[]).forEach(r=>{if(r[1]===st.id)rows.push([s,r])}));
+      return rows.length?`<h3>${rows.length} shadows cast from this layer</h3>`+rows.map(([s,r])=>`<button class="row" data-go="${s.id}"><b>${h(r[2])} → ${h(s.name)}</b><small>${h(r[0])}${r[3]?` · <i>${h(r[3])}</i>`:""}</small></button>`).join(""):""})()+
+    (out.length?`<h3>Limbs that leave the trunk here</h3>`+out.map(s=>`<button class="row" data-go="${s.id}"><b>${h(s.full||s.name)}</b><small>${TIES[s.tie].name}</small></button>`).join(""):"");
+  wire();
+}
+function select(id){
+  state.sel=id;applyState();const s=byId[id];
+  const path=[];for(let p=s;p;p=byId[p.parent])path.unshift(p);
+  const st=STRATA.find(x=>x.id===path[0].parent);
+  const crumb=(st?[`<button class="clink" data-st="${st.id}">${st.name}</button>`]:[`<i>${h(s.soil||"other soil")}</i> `]).concat(path.slice(0,-1).map(p=>`<button class="clink" data-go="${p.id}">${h(p.name)}</button>`)).join("→ ");
+  const words=CONCEPTS.map(c=>[c,conceptStatus(c,s)]).filter(x=>x[1]);
+  panel.innerHTML=`<div class="note">${crumb}</div><h2>${h(s.full||s.name)}</h2><div class="era">${s.era}</div>${tieBadge(s.tie)}
+  <h3>Shadows in the trunk</h3>${shadowsOf(s).map(x=>`<div class="shd s${x.k}"><b>${h(x.d)}${x.own?"":` <span class="note" style="font-weight:400">· from ${h(x.from.name)}</span>`}</b>${x.loc?`<span class="loc" style="font:600 13px system-ui,sans-serif">${h(x.loc)}</span>`:""}<span class="badge s${x.k}">${STRENGTH[x.k]}</span>${x.late?`<span class="badge late">late</span>`:""}${x.sa?`<span class="sa">${h(x.sa)}</span>`:""}<span class="note">${h(x.gloss)}</span></div>`).join("")||`<p class="note">None traced yet.</p>`}
+  <h3>Where it names the Veda</h3><p>${h(s.anchor)}</p>
+  <h3>What it added</h3><p>${h(s.adds)}</p>
+  <h3>Against the tie</h3><p class="caveat">${h(s.caveat)}</p>
+  ${s.thin?`<p class="note">Evidence grade: thin. Kept on the tree for completeness.</p>`:""}
+  ${words.length?`<h3>Words it carries</h3>`+words.map(([c,w])=>`<button class="row ${w.kind==="no"?"no":""}" data-c="${c.id}"><b>${w.kind==="no"?"✕ ":""}${c.name}</b><small>${h(w.note)}${w.own?"":` <i>(from ${h(w.from.name)})</i>`}</small></button>`).join(""):""}`;
+  wire();
+}
+function showConcept(){
+  const c=CONCEPTS.find(x=>x.id===state.concept);
+  const yes=[],no=[];schools.forEach(s=>{const st=conceptStatus(c,s);if(st&&st.own)(st.kind==="yes"?yes:no).push([s,st])});
+  const total=schools.filter(s=>{const st=conceptStatus(c,s);return st&&st.kind==="yes"}).length;
+  panel.innerHTML=`<div class="era">${c.dev} · ${c.q}</div><h2><i>${c.name}</i></h2>
+  <p class="note">${total} of ${schools.length} schools carry the word. ${schools.filter(s=>{const st=conceptStatus(c,s);return st&&st.kind==="no"}).length} reject it. Hollow nodes on the tree are refusals.</p>
+  ${(CONCEPT_SHADOWS[c.id]||[]).length?`<h3>The idea, before the word</h3>`+CONCEPT_SHADOWS[c.id].map(r=>`<div class="root" style="border-color:var(--hl)"><span class="loc">${r[0]}</span><span class="badge todo">to verify</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join(""):""}
+  <h3>The word in the trunk</h3>${c.roots.map(r=>`<div class="root"><span class="loc">${r[0]}</span><span class="badge ${r[3]?"ok":"todo"}">${r[3]?"in database":"to verify"}</span>${r[1]?`<span class="sa">${h(r[1])}</span>`:""}<span class="note">${h(r[2])}</span></div>`).join("")}
+  <h3>Against the tie</h3><p class="caveat">${h(c.caveat)}</p>
+  <h3>What each branch did with it</h3>${yes.map(([s,st])=>`<button class="row" data-go="${s.id}"><b>${h(s.name)}</b><small>${h(st.note)}</small></button>`).join("")}
+  ${no.length?`<h3>Refused by</h3>`+no.map(([s,st])=>`<button class="row no" data-go="${s.id}"><b>✕ ${h(s.name)}</b><small>${h(st.note)}</small></button>`).join(""):""}`;
+  wire();
+}
+function wire(){
+  panel.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go));
+  panel.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>showStratum(STRATA.find(x=>x.id===b.dataset.st)));
+  panel.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{state.concept=b.dataset.c;state.sel=null;applyState();showConcept()});
+  panel.scrollTop=0;
+}
+draw();showIntro();
+</script>
+</body>
+</html>
