@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vaṭa Vṛkṣa — the banyan of Indian thought, from the root</title>
+<title>Vaṭa Vṛkṣa: the banyan of Indian thought, from the root</title>
 <meta name="description" content="Forty-four schools of Indian philosophy drawn as one banyan, each graded by how it is tied to the Vedic corpus.">
 <style>
 :root{
@@ -134,8 +134,8 @@ details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summ
 <header>
   <div class="kicker">वटवृक्ष · Vaṭa Vṛkṣa</div>
   <h1>One root. <em>Many trunks.</em></h1>
-  <p class="lede">The 44 schools of Indian philosophy, drawn from the root. <b>One leads to another.</b> Each school keeps something from the one below it, changes something and adds something. Tap a school to see its path back to the root.</p>
-  <details class="more"><summary>What is this?</summary><p><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws Indian philosophy as 44 parallel threads, with the Veda as one thread among them. This page turns that picture over and keeps the same 44 schools. A school may never say <i>karma</i> or <i>ātman</i> the Vedic way, yet the idea it builds on, or argues with, is already in the hymns, the ritual prose or the Upaniṣads. Most schools do not touch the Veda directly: they stand on a school that stands on a school that does. Where a school's own text does reach straight back, a blue thread marks it. Turn on <i>Direct shadows</i> to see them all.</p></details>
+  <p class="lede">Forty-four schools of Indian philosophy, drawn the way they grew. <b>One leads to another.</b> A school takes what the school below it held, changes part of it and adds a doctrine of its own. The next school starts from there. Tap any school and follow it down to the hymns.</p>
+  <details class="more"><summary>What is this?</summary><p><a href="https://darshanamap.com/" style="color:inherit">darshanamap.com</a> draws these same 44 schools as parallel threads and makes the Veda one thread among them. I think that picture is upside down. The Veda is the root, and the schools grew from it. I do not go looking for the word. A school may never say <i>karma</i> or <i>ātman</i> the Vedic way. I look for the idea, and the idea is in the hymns, the ritual prose or the Upaniṣads before the school has a name. Most schools do not touch the Veda directly. Yogācāra stands on Madhyamaka, Madhyamaka on early Buddhism, and early Buddhism on the Upaniṣads it argues with. Where a school's own text does reach straight back, a blue thread marks it. Turn on <i>Direct shadows</i> to see them all.</p></details>
   <div class="bar" id="bar" aria-hidden="true"></div>
   <div class="barcap" id="barcap"></div>
   <div class="tally" id="tally" role="group" aria-label="Filter by kind of tie"></div>
@@ -148,7 +148,7 @@ details.more{max-width:860px;color:var(--mute);margin:0 0 12px}details.more summ
 <section class="hub" id="hub"></section>
 <footer>
   <p><b>How to read it.</b> Time runs upward from the root. Tap a school and its path lights up, from the hymns through each school it grew out of. A blue thread is a direct shadow, where the school's own text reaches the Veda without going through its parent: solid where the idea is plainly stated in the Vedic text, dashed where half of it or its form is there, dotted where it is only an analogy. Branch colour is the kind of tie, not the family. A dashed branch is dissent: the school rejects the Veda's authority while arguing in its vocabulary. A thin root dropping to the ground means the branch also stands on soil of its own. Leafless twigs are schools whose texts are lost.</p>
-  <p><b>What this does and does not show.</b> The grades use the relation types of the <i>vedic_concept_genealogy</i> research protocol (explicit citation, semantic precursor, shared problem, documented critique, debated influence). Only the karma passages are checked into that project's database so far; every other locator here is a standard citation still to be verified there. A shadow shows that the idea was present in the Vedic corpus. Where the Upaniṣad cited is usually dated after the Buddha, the shadow is flagged <i>late</i> and priority is open.</p>
+  <p><b>What this does and does not show.</b> The grades follow the relation types of my <i>vedic_concept_genealogy</i> research protocol: explicit citation, semantic precursor, shared problem, documented critique, debated influence. Only the karma passages are checked into that database so far. Every other locator here is a standard citation that I still have to verify, so check the source before you quote one. A shadow shows that the idea was present in the Vedic corpus. Where the Upaniṣad cited is usually dated after the Buddha, I flag the shadow <i>late</i> and leave priority open.</p>
   <p>School list and dates after darshanamap.com. Summaries are paraphrase, not translation.</p>
 </footer>
 <script src="data.js"></script>
@@ -297,20 +297,20 @@ CONCEPTS.forEach(c=>{const b=document.createElement("button");b.className="cbtn"
 // panel views
 const tieBadge=k=>`<span class="tie"><i style="background:${TIES[k].color}"></i>${TIES[k].name}</span><span class="rel">${TIES[k].rel}</span>`;
 function showIntro(){
-  panel.innerHTML=`<h2>Follow the path</h2><p>Click any school. Its path lights up from the root, and this panel lists each step: what was kept, what was changed, what was added. Click a band of the trunk to read that layer. Or pick an idea above and follow it up the branches.</p>
-  <p class="note">Not every school touches the Veda directly. A school far out on a limb reaches the root through the schools beneath it.</p>
+  panel.innerHTML=`<h2>Follow the path</h2><p>Tap a school. Its path lights up from the root, and this panel lists every step: what it kept, what it changed, what it added. Tap a band of the trunk to read that layer. Or pick an idea above and follow it up the branches.</p>
+  <p class="note">A school far out on a limb reaches the root through the schools beneath it. That is how a tree grows.</p>
   <h3>Go deeper</h3>
   <a class="row" href="proof/#/schools"><b>Schools →</b><small>All ${schools.length}, each with its path from the root and its texts.</small></a>
   <a class="row" href="proof/#/passages"><b>Vedic passages →</b><small>${PSET.size} passages, each with the schools that reach it.</small></a>
   <a class="row" href="proof/#/ideas"><b>Ideas →</b><small>${CONCEPTS.length} ideas followed from the trunk to the branches.</small></a>
-  <a class="row" href="proof/#/method"><b>Method →</b><small>How the proof is built and what is not yet checked.</small></a>
+  <a class="row" href="proof/#/method"><b>Method →</b><small>How I built the proof and what I have not checked yet.</small></a>
   <h3>Direct shadows</h3>
   <p><span class="badge s3" style="margin:0 6px 0 0">clear</span><span class="note">The idea is stated in the Vedic text.</span></p>
   <p><span class="badge s2" style="margin:0 6px 0 0">partial</span><span class="note">Half the idea, or its form, is there.</span></p>
   <p><span class="badge s1" style="margin:0 6px 0 0">faint</span><span class="note">An analogy only.</span></p>
   <p><span class="badge late" style="margin:0 6px 0 0">late</span><span class="note">The Upaniṣad cited is usually dated after the Buddha.</span></p>
   <h3>Branch colour</h3>${order.slice(1).map(k=>`<p><span class="tie" style="margin:0 0 3px"><i style="background:${TIES[k].color}"></i>${TIES[k].name} · ${counts[k]}</span><br><span class="note">${TIES[k].blurb}</span></p>`).join("")}
-  <h3>Stated plainly</h3><p class="caveat">Even the limbs that reject the Veda are arguing with ideas that stand in it. The body-is-self view of the Cārvākas is recorded at ChU 8.8. The Buddha's 'this is not my self' uses the negation Yājñavalkya uses at BU 3.9.26, and takes it further. A shadow shows the idea was standing there. It does not settle who borrowed. Where no shadow was found, the page says so.</p>`;
+  <h3>Where I stand</h3><p class="caveat">Even the schools that reject the Veda are arguing with ideas that stand in it. The Cārvāka view that the body is the self is recorded at ChU 8.8. The Buddha's 'this is not my self' uses the negation Yājñavalkya uses at BU 3.9.26 and carries it further. That does not settle who borrowed from whom, and I do not claim it does. Where I found no shadow, the page says none found.</p>`;
 }
 function showTie(k){
   const list=schools.filter(s=>s.tie===k);
@@ -380,7 +380,7 @@ document.getElementById("hub").innerHTML=`<h2>Everything behind the tree</h2><di
   <a href="proof/#/schools"><b>Schools</b><small>${schools.length} schools. Each page gives the path from the root, step by step: kept, changed, added.</small><span class="go">Open the schools →</span></a>
   <a href="proof/#/passages"><b>Vedic passages</b><small>${PSET.size} passages from the hymns to the Upaniṣads, each set beside the school texts that reach it.</small><span class="go">Open the passages →</span></a>
   <a href="proof/#/ideas"><b>Ideas</b><small>${CONCEPTS.map(c=>c.name).slice(0,6).join(", ")} and ${CONCEPTS.length-6} more, each followed up the branches.</small><span class="go">Open the ideas →</span></a>
-  <a href="proof/#/method"><b>Method</b><small>What a path is, what a direct shadow is, the grades, and what is still to verify.</small><span class="go">Read the method →</span></a></div>`;
+  <a href="proof/#/method"><b>Method</b><small>What a path is, what a direct shadow is, how I grade, and what I have not verified yet.</small><span class="go">Read the method →</span></a></div>`;
 draw();showIntro();
 if(byId[location.hash.slice(1)])select(location.hash.slice(1));
 const unhv=()=>svg.querySelectorAll(".hv,.hov").forEach(x=>x.classList.remove("hv","hov"));

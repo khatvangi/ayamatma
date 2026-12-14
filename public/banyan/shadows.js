@@ -65,7 +65,7 @@ jain: [
  ["What you harm will harm you", "bra", "ŚB 11.6.1", "", "Bhṛgu's journey: in the other world he sees the animals and trees that men cut up here cutting up men.", 3],
  ["Austerity carries one beyond", "sam", "RV 10.154.2", "tapasā ye anādhṛṣyāḥ tapasā ye svar yayuḥ", "'Those who by tapas became unassailable, who by tapas went to heaven.'", 2],
  ["Truth has many sides", "sam", "RV 1.164.46", "ekaṃ sad viprā bahudhā vadanti", "One reality, spoken of in many ways.", 1]],
-digambara: [["The naked ascetic", "sam", "RV 10.136.2", "munayo vātaraśanāḥ", "'The munis, girdled with wind.' Jain tradition itself cites this verse.", 2]],
+digambara: [["The naked ascetic", "sam", "RV 10.136.2", "munayo vātaraśanāḥ", "'The munis, girdled with wind.' Jain tradition cites this verse.", 2]],
 thera: [
  ["Not-self", "upa", "BU 3.9.26", "sa eṣa neti nety ātmā", "The self is reached only by 'not this, not this'. The Buddha applies the same negation to everything and stops there.", 2],
  ["Desire is the root", "upa", "BU 4.4.5–7", "kāmamaya evāyaṃ puruṣaḥ … yadā sarve pramucyante kāmāḥ", "'A person is made of desire'; 'when all desires are let go, the mortal becomes immortal.'", 3],
@@ -82,7 +82,7 @@ madhy: [
 yogacara: [["The mind makes its world", "upa", "BU 4.3.10", "na tatra rathā … atha rathān rathayogān pathaḥ sṛjate", "In dream 'there are no chariots there; he creates chariots, teams and roads.'", 2]],
 pramana: [["Perception and inference as a pair", "ara", "TĀ 1.2.1", "pratyakṣam … anumānaḥ", "Both are named in the list of four.", 1]],
 vajra: [
- ["The fire offering", "bra", "ŚB 2.3.1", "agnihotra", "The daily offering into fire. Vajrayāna keeps the rite itself.", 3],
+ ["The fire offering", "bra", "ŚB 2.3.1", "agnihotra", "The daily offering into fire. Vajrayāna keeps the rite.", 3],
  ["The spoken formula has power", "sam", "Atharvaveda, throughout", "", "Mantras that heal, bind and protect.", 3],
  ["Becoming the deity", "upa", "BU 1.4.10", "ya evaṃ vedāhaṃ brahmāsmīti sa idaṃ sarvaṃ bhavati", "'Who knows I am Brahman becomes this all; even the gods cannot prevent it.'", 2]],
 renjian: [["A this-worldly Buddhism", null, "", "", "None of its own. It stands on the Mahāyāna limb.", 0]],

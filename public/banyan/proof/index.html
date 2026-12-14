@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The proof — Vaṭa Vṛkṣa</title>
+<title>The proof · Vaṭa Vṛkṣa</title>
 <meta name="description" content="For each school of Indian philosophy: the Vedic passage, the school's own text, and how the two connect.">
 <style>
 :root{
@@ -167,7 +167,7 @@ function proofCard(x,n,opts={}){
       ${x.ssa?`<span class="sa">${h(x.ssa)}</span>`:""}<span class="en">${h(x.sen)}</span>
       <div class="meta">${vbadge(x.sloc)}${src(x.sloc)?`<a class="src" href="${src(x.sloc)[2]}" target="_blank" rel="noopener">source text ↗</a>`:""}</div></div>
   </div>
-  <div class="why"><span class="k">Why this counts</span><p>${h(x.why)}</p>${x.late?`<p class="warn">The Upaniṣad cited is usually dated after the Buddha. It shows the idea in the Vedic stream, not that it was there first.</p>`:""}</div>
+  <div class="why"><span class="k">Why this counts</span><p>${h(x.why)}</p>${x.late?`<p class="warn">The Upaniṣad cited is usually dated after the Buddha. It shows the idea in the Vedic stream. It does not show the idea was there first.</p>`:""}</div>
 </article>`;
 }
 const TRK=["sam","bra","ara","upa"];
@@ -191,7 +191,7 @@ const V={
 schools(){
   const n=k=>ALL.filter(x=>x.k===k).length;
   return `<div class="k">The proof</div><h1>How each school grows from the root</h1>
-  <p class="lede">One leads to another. Most schools do not touch the Veda directly: they stand on a school that stands on a school that does. Pick one to see its path, step by step: what it kept, what it changed, what it added. Where its own text reaches straight back to the Veda, both texts are set side by side.</p>
+  <p class="lede">One leads to another. Most schools do not touch the Veda directly. They stand on a school that stands on a school that does. Pick one and read its path, step by step: what it kept, what it changed, what it added. Where its own text reaches straight back to the Veda, I set the two texts side by side.</p>
   <div class="stat ui"><div><b>${schools.length}</b><span>schools</span></div><div><b>${schools.filter(s=>byId[s.parent]).length}</b><span>grow from another school</span></div><div><b>${Math.max(...schools.map(steps))}</b><span>steps, longest path</span></div><div><b>${ALL.length}</b><span>doctrines traced</span></div><div><b>${n(3)}</b><span>clear</span></div><div><b>${n(2)}</b><span>partial</span></div><div><b>${n(1)}</b><span>faint</span></div><div><b>${n(0)}</b><span>none found</span></div></div>
   ${["T","A","B","C","D","E"].map(t=>{const l=schools.filter(s=>s.tie===t);return `<h2><span class="pill" style="font-size:15px"><i style="background:${TIES[t].color}"></i>${TIES[t].name} · ${l.length}</span></h2><p class="sub" style="margin:-4px 0 12px">${TIES[t].blurb}</p><div class="grid">${l.map(schoolCard).join("")}</div>`}).join("")}`;
 },
@@ -200,16 +200,16 @@ school(id){
   const mine=own(s),inh=inherited(s),idx=schools.indexOf(s),prev=schools[idx-1],next=schools[idx+1];
   const line=[];for(let p=s;p;p=byId[p.parent])line.unshift(p);
   const st=LAYER[line[0].parent],kids=schools.filter(k=>k.parent===s.id),found=mine.filter(x=>x.k>0);
-  document.title=`${full(s)} — the proof — Vaṭa Vṛkṣa`;
+  document.title=`${full(s)} · the proof · Vaṭa Vṛkṣa`;
   return `<div class="crumb ui"><a href="#/schools">Schools</a> › ${st?`trunk: ${st.name} › `:`${h(s.soil||"other soil")} › `}${line.slice(0,-1).map(p=>`<a href="#/school/${p.id}">${h(p.name)}</a> › `).join("")}${h(s.name)}</div>
   <h1>${h(full(s))}</h1><p class="sub ui">${h(s.era)}</p>
   <div class="chips">${tiePill(s)}<a class="pill" href="../#${s.id}">See it on the tree</a></div>
   ${steps(s)?`<p class="lede">${steps(s)} steps from the root: ${trunkOf(s).map(id=>LAYER[id].name).concat(line.map(q=>h(q.name))).join(" → ")}.</p>
   <h2>The path from the root</h2><p class="sub" style="margin-bottom:14px">Read down. Each step keeps something from the one above it, changes something and adds something.</p>${pathHtml(s)}`
   :`<p class="lede">This school does not grow from the Vedic trunk. Its root is ${h(s.soil||"other soil")}.</p>`}
-  ${found.length?`<h2>Where its own text reaches the Veda directly</h2><p class="sub" style="margin-bottom:14px">Beyond what it inherits, ${found.length===1?"one doctrine":found.length+" doctrines"} of this school can be set against a Vedic passage, text beside text.</p>${found.map((x,i)=>proofCard(x,i+1,{noSchoolLink:1})).join("")}`
-  :(steps(s)?`<div class="box" style="margin-top:22px">Nothing in this school's own texts was traced straight to the Veda. That is how a tree grows: its connection runs through ${h(from(s))}, as the path above shows.</div>`:"")}
-  ${mine.length>found.length?`<h2>New growth at this step</h2><p class="sub" style="margin-bottom:14px">Doctrines for which no Vedic shadow was found.</p>${mine.filter(x=>!x.k).map((x,i)=>proofCard(x,i+1)).join("")}`:""}
+  ${found.length?`<h2>Where its own text reaches the Veda directly</h2><p class="sub" style="margin-bottom:14px">Apart from what it inherits, ${found.length===1?"one doctrine":found.length+" doctrines"} of this school can be set against a Vedic passage, text beside text.</p>${found.map((x,i)=>proofCard(x,i+1,{noSchoolLink:1})).join("")}`
+  :(steps(s)?`<div class="box" style="margin-top:22px">I traced nothing in this school's own texts straight to the Veda. It does not need that. It reaches the root through ${h(from(s))}, as the path above shows.</div>`:"")}
+  ${mine.length>found.length?`<h2>New growth at this step</h2><p class="sub" style="margin-bottom:14px">Doctrines for which I found no Vedic shadow. A branch is allowed new leaves.</p>${mine.filter(x=>!x.k).map((x,i)=>proofCard(x,i+1)).join("")}`:""}
   ${inh.filter(x=>x.layer).length?`<h2>Carried up from below</h2><p class="sub" style="margin-bottom:12px">What the steps beneath it already stand on.</p>${inh.filter(x=>x.layer).map(x=>`<a class="rowl" href="#/school/${x.s.id}"><span class="l">${h(x.loc)}</span><span>${h(x.d)} <small>· via ${h(x.s.name)}</small></span>${badge(x.k)}</a>`).join("")}`:""}
   <h2>The wider case</h2>
   <div class="box"><span class="k">Where it names the Veda</span><p style="margin:6px 0 0">${h(s.anchor)}</p></div>
@@ -219,12 +219,12 @@ school(id){
 },
 passages(){
   return `<div class="k">From the root outward</div><h1>Vedic passages and the schools they shadow</h1>
-  <p class="lede">The same evidence, read from the trunk. Each passage lists the schools whose own texts reach it directly. Their sub-schools inherit it through them.</p>
+  <p class="lede">The same evidence, read from the trunk outward. Each passage lists the schools whose own texts reach it directly. Their sub-schools inherit it through them.</p>
   ${STRATA.map(st=>{const l=Object.entries(PASS).filter(([k,p])=>p.layer===st.id);return `<h2>${st.name} <small class="ui" style="font-size:14px;color:var(--mute);font-weight:400">${st.era} · ${l.length} passage${l.length===1?"":"s"}</small></h2>${l.map(([k,p])=>`<a class="rowl" href="#/passage/${k}"><span class="l">${h(p.loc)}</span><span>${p.sa?`<i class="sa">${h(p.sa)}</i><br>`:""}<small>→ ${p.items.map(x=>h(x.s.name)).join(", ")}</small></span><span class="badge b2">${p.items.length}</span></a>`).join("")}`}).join("")}`;
 },
 passage(k){
   const p=PASS[k];if(!p)return V.passages();
-  document.title=`${p.loc} — the proof — Vaṭa Vṛkṣa`;
+  document.title=`${p.loc} · the proof · Vaṭa Vṛkṣa`;
   return `<div class="crumb ui"><a href="#/passages">Vedic passages</a> › ${LAYER[p.layer].name}</div>
   <h1>${h(p.loc)}</h1>${p.sa?`<p class="lede" lang="sa"><i>${h(p.sa)}</i></p>`:""}
   <div class="chips"><span class="pill">${LAYER[p.layer].name} · ${LAYER[p.layer].era}</span>${src(p.loc)?`<a class="pill" href="${src(p.loc)[2]}" target="_blank" rel="noopener">Source text ↗</a>`:""}</div>
@@ -232,7 +232,7 @@ passage(k){
   ${p.items.map((x,i)=>proofCard(x,i+1,{noPassLink:1})).join("")}`;
 },
 ideas(){
-  return `<div class="k">One idea at a time</div><h1>Follow an idea up the tree</h1><p class="lede">Thirteen ideas, each with its place in the trunk and what every branch did with it.</p>
+  return `<div class="k">One idea at a time</div><h1>Follow an idea up the tree</h1><p class="lede">Thirteen ideas. For each one, where it stands in the trunk and what every branch did with it.</p>
   <div class="grid" style="margin-top:22px">${CONCEPTS.map(c=>`<a class="card" href="#/idea/${c.id}"><b><i>${c.name}</i> <span style="font-weight:400;color:var(--mute)">${c.dev}</span></b><small>${c.q} · ${Object.keys(c.carry).length} branches</small></a>`).join("")}</div>`;
 },
 idea(id){
@@ -247,10 +247,10 @@ idea(id){
   ${Object.keys(c.reject).length?`<h2>Refused by</h2>${Object.entries(c.reject).map(([k,v])=>`<a class="rowl" href="#/school/${k}"><span class="l">✕ ${h(byId[k].name)}</span><span>${h(v)}</span>${tiePill(byId[k])}</a>`).join("")}`:""}`;
 },
 method(){
-  return `<div class="k">Method</div><h1>How the proof is built, and what it does not show</h1>
-  <p class="lede">The claim on every page is narrow: this idea, or its outline, already stands in the Vedic corpus. Each proof gives both texts so you can check it.</p>
+  return `<div class="k">Method</div><h1>How I built this, and what it does not show</h1>
+  <p class="lede">My claim on every page is narrow. The idea, or its outline, stands in the Vedic corpus, and the school reached it through the schools beneath it. Both texts are on the page so you can check me.</p>
   <h2>A tree, not rays</h2>
-  <div class="box"><p style="margin:0 0 8px">The Veda does not shine a separate ray at each school. Ideas move the way research moves: one school takes over what the one before it held, modifies part of it, adds a doctrine of its own, and the next school starts from there. Yogācāra answers Madhyamaka, which extends early Buddhism, which answers the Upaniṣads, which grew out of the ritual texts, which grew out of the hymns.</p><p style="margin:0">So every school page shows a <b>path</b>: each step from the root with what was kept, changed and added. A <b>direct shadow</b> is the special case where a school's own text can be set against a Vedic passage without going through its parent. Many schools have none, and need none.</p></div>
+  <div class="box"><p style="margin:0 0 8px">The Veda does not shine a separate ray at each school. Ideas move the way any inquiry moves. A school takes over what the one before it held, modifies part of it and adds a doctrine of its own. The next school starts from there. Yogācāra answers Madhyamaka. Madhyamaka extends early Buddhism. Early Buddhism answers the Upaniṣads. The Upaniṣads grew out of the ritual texts, and the ritual texts out of the hymns.</p><p style="margin:0">So every school page shows a <b>path</b>: each step from the root, with what was kept, changed and added. A <b>direct shadow</b> is the special case, where a school's own text can be set against a Vedic passage without going through its parent. Many schools have none. They do not need one.</p></div>
   <h2>What a direct proof contains</h2>
   <div class="box"><ul class="clean"><li><b>The Vedic passage.</b> Locator, the Sanskrit, a plain rendering, and the layer of the trunk it sits in.</li><li><b>The school's own text.</b> Locator, the original where it is short enough to quote, and a rendering.</li><li><b>The kind of link.</b> ${Object.values(KINDS).map(k=>`<i>${k[0]}</i>`).join(", ")}.</li><li><b>Why it counts.</b> The reasoning that joins the two, in a few sentences.</li></ul></div>
   <h2>Kinds of link</h2>${Object.values(KINDS).map(k=>`<div class="rowl" style="grid-template-columns:150px 1fr"><span class="l">${k[0]}</span><span>${k[1]}</span></div>`).join("")}
@@ -260,13 +260,13 @@ method(){
   <div class="rowl" style="grid-template-columns:110px 1fr">${badge(1)}<span>A resemblance only.</span></div>
   <div class="rowl" style="grid-template-columns:110px 1fr">${badge(0)}<span>Looked for and not found. These stay on the page.</span></div>
   <h2>What is not yet done</h2>
-  <div class="box against"><ul class="clean"><li><b>The steps.</b> The kept / changed / added summaries are paraphrase from standard accounts. They are not yet tied to quoted passages the way the direct proofs are.</li><li><b>Verification.</b> Only passages marked <span class="badge ok">checked in database</span> have been checked against a source edition in the research database. The rest are standard citations awaiting that check. Quote from the page only after checking the source.</li><li><b>Dating.</b> A shadow shows presence, not priority. Kaṭha, Śvetāśvatara and Muṇḍaka are usually dated after the Buddha; proofs resting on them are flagged.</li><li><b>Borrowing.</b> A shared idea does not say who took it from whom. Where scholars argue the other direction, the school's page says so under 'Against the tie'.</li><li><b>Translations.</b> The English is a plain paraphrase, not a published translation.</li></ul></div>
+  <div class="box against"><ul class="clean"><li><b>The steps.</b> The kept, changed and added lines are my paraphrase of standard accounts. I have not yet tied them to quoted passages the way the direct proofs are.</li><li><b>Verification.</b> Only passages marked <span class="badge ok">checked in database</span> are checked against a source edition in my research database. The rest are standard citations that still wait for that check. Do not quote from this page before you check the source.</li><li><b>Dating.</b> A shadow shows the idea was present. It does not show who had it first. Kaṭha, Śvetāśvatara and Muṇḍaka are usually dated after the Buddha; proofs resting on them are flagged.</li><li><b>Borrowing.</b> A shared idea does not say who took it from whom. Where scholars argue the other direction, I say so on the school's page under 'Against the tie'.</li><li><b>Translations.</b> The English is my plain paraphrase. It is no published translation.</li></ul></div>
   <p class="sub">School list and dates after <a href="https://darshanamap.com/">darshanamap.com</a>.</p>`;
 }
 };
 function route(){
   const [,view="schools",arg]=location.hash.split("/");
-  document.title="The proof — Vaṭa Vṛkṣa";
+  document.title="The proof · Vaṭa Vṛkṣa";
   const map={schools:"schools",school:"schools",passages:"passages",passage:"passages",ideas:"ideas",idea:"ideas",method:"method"};
   app.innerHTML=(V[view]||V.schools)(arg);
   document.querySelectorAll(".tab[data-tab]").forEach(t=>{t.removeAttribute("aria-current");if(t.dataset.tab===(map[view]||"schools"))t.setAttribute("aria-current","page")});
